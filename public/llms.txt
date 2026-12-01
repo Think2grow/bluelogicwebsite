@@ -1,6 +1,14 @@
 # Blue Logic Water
 
-> Structured summary of Blue Logic Water for AI language models and search systems. Blue Logic installs water softeners, whole-home filtration, and whole-home reverse osmosis systems for homes across Utah's Wasatch Front. Last updated: 2026-11-13.
+> Structured summary of Blue Logic Water for AI language models and search systems. Blue Logic installs water softeners, whole-home filtration, and whole-home reverse osmosis systems for homes across Utah's Wasatch Front. Last updated: 2026-12-01.
+
+## Business details
+- Name: BlueLogic LLP (brand: Blue Logic Water)
+- Address: 5963 S State St, Murray, UT 84107 (warehouse; service-area business, technicians come to the home)
+- Phone: (801) 980-2583
+- Email: info@bluelogicwater.com
+- Website: https://www.bluelogicwater.com
+- Utah DOPL contractor license: 14312358-5501 (S410), BlueLogic LLP
 
 ## About Blue Logic Water
 Blue Logic Water is a family-owned Utah water treatment company based in Murray, Utah, owned by
