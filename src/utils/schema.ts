@@ -1,6 +1,29 @@
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "../data/google-reviews";
 
 /**
+ * The business's name, address and phone (NAP). Every directory listing
+ * (Google, Bing, Apple, Yelp, BBB, aggregators) must match these exactly.
+ * Decided 2026-12-01 by both partners. Change here first, then the listings.
+ */
+export const BUSINESS_NAME = "BlueLogic LLP";
+export const BUSINESS_ID = "https://www.bluelogicwater.com/#business";
+export const BUSINESS_TYPE = "HomeAndConstructionBusiness";
+export const BUSINESS_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "5963 S State St",
+  addressLocality: "Murray",
+  addressRegion: "UT",
+  postalCode: "84107",
+  addressCountry: "US",
+};
+/** Profiles that show the NAP above. Add a listing only once it matches. */
+export const BUSINESS_PROFILES = [
+  "https://www.facebook.com/BlueLogicWater",
+  "https://www.instagram.com/bluelogicwater/",
+  "https://maps.app.goo.gl/SRHLVoVec7bkQx566",
+];
+
+/**
  * Base JSON-LD schema definitions for Blue Logic Water
  * Uses schema.org types for SEO and structured data
  */
@@ -38,7 +61,10 @@ export const DEFAULT_OG_METADATA: OpenGraphMetadata = {
 interface BaseOrganizationSchema {
   "@context": string;
   "@type": string;
+  "@id": string;
   name: string;
+  legalName: string;
+  alternateName: string;
   url: string;
   logo: string;
   image: string;
@@ -47,6 +73,7 @@ interface BaseOrganizationSchema {
   telephone: string;
   address: {
     "@type": string;
+    streetAddress: string;
     addressLocality: string;
     addressRegion: string;
     postalCode: string;
@@ -56,7 +83,7 @@ interface BaseOrganizationSchema {
 }
 
 interface LocalBusinessSchema extends BaseOrganizationSchema {
-  "@type": "LocalBusiness";
+  "@type": string;
   priceRange: string;
   areaServed: Array<{
     "@type": string;
@@ -91,7 +118,10 @@ export function getBaseOrganizationSchema(url: string): BaseOrganizationSchema {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Blue Logic Water",
+    "@id": BUSINESS_ID,
+    name: BUSINESS_NAME,
+    legalName: BUSINESS_NAME,
+    alternateName: "Blue Logic Water",
     url: url,
     logo: new URL("/3%20Blue%20Logic%20Water%20Logo-13.jpg", url).toString(),
     image: new URL("/3%20Blue%20Logic%20Water%20Logo-13.jpg", url).toString(),
@@ -99,17 +129,8 @@ export function getBaseOrganizationSchema(url: string): BaseOrganizationSchema {
       "Whole-home reverse osmosis, filtration and softening systems for Utah homes, built in house and installed by a local team.",
     email: "info@bluelogicwater.com",
     telephone: "+1-801-980-2583",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Salt Lake City",
-      addressRegion: "UT",
-      postalCode: "84101",
-      addressCountry: "US",
-    },
-    sameAs: [
-      "https://www.facebook.com/BlueLogicWater",
-      "https://www.instagram.com/bluelogicwater/",
-    ],
+    address: BUSINESS_ADDRESS,
+    sameAs: BUSINESS_PROFILES,
   };
 }
 
@@ -136,7 +157,7 @@ export function getLocalBusinessSchema(
     : [city, ...WASATCH_FRONT_CITIES];
   return {
     ...base,
-    "@type": "LocalBusiness",
+    "@type": BUSINESS_TYPE,
     priceRange: "$$",
     areaServed: cities.map((c) => ({ "@type": "City", name: c })),
     aggregateRating: {
@@ -231,21 +252,16 @@ export function getServiceSchema(
     description: serviceDescription,
     url: url,
     provider: {
-      "@type": "LocalBusiness",
-      name: "Blue Logic Water",
+      "@type": BUSINESS_TYPE,
+      "@id": BUSINESS_ID,
+      name: BUSINESS_NAME,
       url: "https://www.bluelogicwater.com",
       image:
         "https://www.bluelogicwater.com/3%20Blue%20Logic%20Water%20Logo-13.jpg",
       telephone: "+1-801-980-2583",
       email: "info@bluelogicwater.com",
       priceRange: "$$",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Salt Lake City",
-        addressRegion: "UT",
-        postalCode: "84101",
-        addressCountry: "US",
-      },
+      address: BUSINESS_ADDRESS,
     },
     areaServed: [
       { "@type": "AdministrativeArea", name: "Salt Lake County, Utah" },
@@ -278,7 +294,7 @@ export function getAggregateRatingSchema(
   const base = getBaseOrganizationSchema(url);
   return {
     ...base,
-    "@type": "LocalBusiness",
+    "@type": BUSINESS_TYPE,
     priceRange: "$$",
     aggregateRating: {
       "@type": "AggregateRating",

@@ -15,7 +15,7 @@ import { getVslSchema } from "../data/vsl";
 export const prerender = true;
 
 // Generate homepage-specific schema
-const siteUrl = Astro.site?.toString() || "https://bluelogicwater.com";
+const siteUrl = "https://www.bluelogicwater.com";
 
 const [softener, filtration] = SYSTEMS;
 
@@ -24,7 +24,7 @@ const vslThumbUrl = new URL(vslThumb.src, siteUrl).toString();
 
 const schemas = [
   getBreadcrumbSchema(siteUrl, [{ name: "Home", url: "/" }]),
-  getAggregateRatingSchema(`${siteUrl}/`),
+  getAggregateRatingSchema(siteUrl),
   getVslSchema(new URL("/", siteUrl).toString(), vslThumbUrl),
 ];
 ---
