@@ -84,7 +84,7 @@ When two providers quote the same category of system at very different prices, s
 
 **Distribution model.** Some providers operate through franchise dealer networks where each local dealer has territory overhead built into pricing. Others, like Blue Logic, operate as direct local installers. The underlying RO membrane technology is similar; the distribution cost structure differs.
 
-**Service contract bundling.** Some providers bundle mandatory or strongly encouraged long-term service agreements into the system price. Blue Logic does not require an ongoing service contract. Annual maintenance (filters and a general system check) is standard and scheduled for you.
+**Service contract bundling.** Some providers bundle mandatory or strongly encouraged long-term service agreements into the system price. Blue Logic does not require an ongoing service contract. Annual maintenance (filters and a general system check) is standard; we let you know when it is due, and you pick the time.
 
 **System scope and component quality.** "Whole-home RO" can mean different things depending on what pre-treatment is included, the membrane specification, storage tank capacity, and pump quality. Ask any provider for a full component list so you're comparing the same scope.
 

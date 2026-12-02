@@ -18,7 +18,7 @@ The 2025 print brochures (WH-Pure v3.1, Filtration Brochure v1) are out of date:
 | ---------------- | --------------------------------------------------------------------------------------- |
 | **Legal Name**   | Blue Logic LLP                                                                          |
 | **Brand Name**   | Blue Logic Water (also "Blue Logic")                                                    |
-| **Type**         | Family-owned local Utah water treatment company, warehouse in Murray, Utah              |
+| **Type**         | Locally owned Utah water treatment company, warehouse in Murray, Utah                   |
 | **Owners**       | Jared and Scott                                                                         |
 | **Phone**        | (801) 980-2583                                                                          |
 | **Website**      | bluelogicwater.com                                                                      |

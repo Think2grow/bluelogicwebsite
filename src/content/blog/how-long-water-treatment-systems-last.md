@@ -9,7 +9,7 @@ image: "../../assets/real/filtration-valve-head.jpg"
 
 One of the most common questions Utah homeowners ask before committing to a whole-home water treatment system is: how long will this actually last?
 
-It's a fair question, and the honest answer depends on what you buy, how it's installed, and how you maintain it.
+It's a fair question, and the answer depends on what you buy, how it's installed, and how you maintain it.
 
 ## Component Lifespan by System Type
 

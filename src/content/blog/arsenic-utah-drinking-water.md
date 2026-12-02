@@ -96,7 +96,7 @@ Not all filtration approaches are effective for arsenic. Here's what works and w
 
 **Whole-home RO:** The most complete residential approach. Every tap in your home (kitchen, bathrooms, laundry, showers) receives RO-purified water. For families in high-arsenic communities who want whole-home protection including bathing water, this is the most comprehensive option.
 
-## The Honest Framing
+## The Practical Framing
 
 Arsenic in Utah water is a real issue. The EWG data is based on real utility testing. The gap between EWG's health guidelines and federal legal limits reflects a genuine scientific disagreement about what "safe" means over a lifetime of exposure, not a conspiracy or a scare campaign.
 

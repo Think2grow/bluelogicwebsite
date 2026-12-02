@@ -49,7 +49,7 @@ export interface OpenGraphMetadata {
 export const DEFAULT_OG_METADATA: OpenGraphMetadata = {
   title: "Blue Logic Water - Professional RO Systems",
   description:
-    "Water softening, whole-home filtration and whole-home reverse osmosis for Utah homes, installed by a local, family-owned team.",
+    "Water softening, whole-home filtration and whole-home reverse osmosis for Utah homes, installed by a locally owned team.",
   image: "/3%20Blue%20Logic%20Water%20Logo-13.jpg",
   imageWidth: "1501",
   imageHeight: "1501",

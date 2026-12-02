@@ -10,7 +10,7 @@ image: "../../assets/real/installs/filtration-beside-gas-water-heater.jpg"
 
 Utah homeowners asking about water treatment almost always encounter two options: water softeners and reverse osmosis systems. They're often presented as competing solutions. In practice, the choice depends almost entirely on what you're trying to solve.
 
-Here's an honest breakdown.
+Here's a clear breakdown.
 
 ## What a Water Softener Actually Does
 
@@ -78,7 +78,7 @@ Blue Logic Filtration in front, then reverse osmosis, a 165-gallon food-grade st
 
 ## How to Choose for Your Specific Home
 
-The honest answer to "softener vs. RO" is: **test your water first.**
+The answer to "softener vs. RO" is: **test your water first.**
 
 Hard water data for your city tells you how severe the scale risk is. Your city's EWG profile tells you whether there are contaminants beyond hardness that a softener won't address. Your household's priorities (whether you're replacing bottled water, concerned about specific contaminants, protecting premium appliances, or all three) tell you how comprehensive a solution makes sense.
 

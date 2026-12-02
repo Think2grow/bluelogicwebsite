@@ -65,7 +65,7 @@ A softener addresses one dimension of this picture: hardness. Blue Logic Filtrat
 
 If scale and appliance protection are your only concerns, and you're satisfied with the taste and quality of your drinking water, a well-installed water softener is a legitimate solution. It's the right tool for the specific job of hardness reduction.
 
-The honest question to ask before choosing softener-only: do I know what else is in my water? In Utah, the answer is often "no," because EWG contaminant data isn't part of the typical conversation at the point of sale for a basic softener.
+The question to ask before choosing softener-only: do I know what else is in my water? In Utah, the answer is often "no," because EWG contaminant data isn't part of the typical conversation at the point of sale for a basic softener.
 
 A [free in-home water test](/free-water-test/#schedule) answers that question directly, on-site, before you commit to anything.
 
