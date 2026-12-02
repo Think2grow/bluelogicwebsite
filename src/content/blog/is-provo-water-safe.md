@@ -28,7 +28,7 @@ Another chlorination byproduct from the same chemistry.
 
 Provo also has seasonal water quality variation: spring snowmelt brings softer, higher-organic-content water that generates more disinfection byproducts during chlorination; late summer and fall shifts toward groundwater with higher mineral and arsenic content.
 
-## The Honest Assessment
+## Our Assessment
 
 Provo water is not immediately dangerous. People have been drinking it for generations without obvious mass health consequences.
 

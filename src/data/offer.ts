@@ -1,6 +1,6 @@
 // THE ONE PLACE the current offer, prices and financing terms live on the site.
 // Every page that mentions an offer, a price or financing imports from here, so
-// a change is made once. Source of truth for prices: BlueLogicWebApp
+// a change is made once. Master source for prices: BlueLogicWebApp
 // lib/sale/catalog.ts. Financing terms: Pinnacle Finance program overview
 // (Oct 2026) plus the year-end promo for applications through 2026-12-31.
 //

@@ -11,7 +11,7 @@ Salt Lake City's tap water is legal. It meets every federal EPA maximum contamin
 
 So, is it safe?
 
-That question is more complicated than a compliance certificate suggests. Here's the full, honest picture.
+That question is more complicated than a compliance certificate suggests. Here's the full picture.
 
 ## What "Safe" Means Under Federal Law
 
@@ -34,7 +34,7 @@ The SLC Department of Public Utilities announced in 2024 that PFAS (perfluorohex
 **Dichloroacetic acid: 101x the EWG health guideline**  
 A disinfection byproduct formed when chlorine reacts with organic material in the Wasatch mountain watershed source water. Within federal limits but above EWG's health threshold.
 
-## The Honest Assessment
+## Our Assessment
 
 SLC water is not immediately dangerous. People have been drinking it for generations without obvious mass health consequences from contaminant exposure at these levels.
 
