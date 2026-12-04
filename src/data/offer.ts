@@ -30,9 +30,15 @@ export const OFFER_DISCLOSURE =
 
 export const PRICES = {
   softener: 2999,
+  // The fallback below Filtration (Scott, 2026-12-04). Its under-sink RO adds
+  // on at ESSENTIAL_RO_ADD_ON; a standalone RO stays at the ADD_ONS price.
+  essential: 4499,
   filtration: 5999,
+  filtrationLarge: 6499,
   purification: 15999,
 } as const;
+
+export const ESSENTIAL_RO_ADD_ON = 650;
 
 // Out-the-door: installation and tax included.
 export const PRICE_NOTE = "Prices include standard installation and tax.";
@@ -57,6 +63,15 @@ export const SYSTEMS = [
     price: PRICES.purification,
     summary:
       "Whole-home reverse osmosis: Blue Logic Filtration in front, reverse osmosis, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump, so every tap in the home runs purified water at normal pressure. Built to the home, so tank size and components can be customized.",
+  },
+  // Last, not between Softener and Filtration: index.astro destructures the
+  // first two entries.
+  {
+    id: "essential",
+    name: "Blue Logic Essential Filtration",
+    price: PRICES.essential,
+    summary:
+      "Whole-home softening plus carbon that takes out chlorine taste and odor at every tap. The under-sink RO is not included and adds on for $650.",
   },
 ] as const;
 

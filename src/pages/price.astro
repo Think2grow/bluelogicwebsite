@@ -1,0 +1,528 @@
+---
+// The self-serve price page (Scott, 2026-12-04). Five questions, a real
+// out-the-door price, then book a free water test straight onto Jared's
+// calendar. Prices come from src/data/offer.ts; open times and booking come
+// from the Blue Logic app (app.bluelogicwater.com/api/public/consult/*), which
+// only offers Monday to Friday business-hours slots to zips we drive to and
+// texts the admin team when a booking lands.
+//
+// Product claims follow the brand's claims.md: "removes" only for RO,
+// "helps reduce" for Filtration beyond chlorine, nothing about Essential beyond
+// softening and chlorine taste and odor (PR-40).
+import Layout from "../layouts/Layout.astro";
+import logo from "../assets/Blue Logic Logo FINAL-02.png";
+import systemPhoto from "../assets/real/installs/purification-system-branded.webp";
+import { getImage } from "astro:assets";
+import {
+  PRICES,
+  ADD_ONS,
+  ESSENTIAL_RO_ADD_ON,
+  OFFER_HEADLINE,
+  OFFER_SUBHEAD,
+  OFFER_DISCLOSURE,
+  OFFER_ENDS_ISO,
+} from "../data/offer";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "../data/google-reviews";
+
+export const prerender = true;
+
+const photo = await getImage({ src: systemPhoto, width: 1000 });
+const underSinkRo = ADD_ONS.find((a) => a.name === "Under-Sink RO")?.price ?? 999;
+const config = {
+  api: "https://app.bluelogicwater.com/api/public/consult",
+  phone: "+18019802583",
+  prices: { ...PRICES, ro: underSinkRo, essentialRo: ESSENTIAL_RO_ADD_ON, uv: 799 },
+  offerEnds: OFFER_ENDS_ISO,
+};
+const rating = GOOGLE_RATING.toFixed(1);
+---
+<Layout
+  title="What Does Water Treatment Cost? Your Utah Price in a Minute | Blue Logic"
+  description={`See your out-the-door price for a Blue Logic water system in about a minute: Softener ${"$"}${PRICES.softener.toLocaleString()}, Essential Filtration ${"$"}${PRICES.essential.toLocaleString()}, Filtration ${"$"}${PRICES.filtration.toLocaleString()}, whole-home RO ${"$"}${PRICES.purification.toLocaleString()}. Installed, Utah sales tax included. Then book a free water test.`}
+  bare
+>
+<div class="pp">
+  <header class="pp-head">
+    <a href="/"><img src={logo.src} alt="Blue Logic" width="46" height="51" /></a>
+    <a href="tel:+18019802583" class="pp-tel">(801) 980-2583</a>
+  </header>
+
+  <main class="pp-main">
+
+  <section data-step="start">
+    <span class="pill">Utah · Out-the-door pricing</span>
+    <h1 class="serif">What would better water cost in your home?</h1>
+    <p class="lede">Answer five quick questions and see your price, installed with tax included. No phone number needed to see it.</p>
+    <button class="btn btn-primary" data-go="zip" data-track="start">See my price</button>
+    <div class="trust"><span>About a minute</span><span>Price before any visit</span><span><b class="stars">★★★★★</b> {rating} from {GOOGLE_REVIEW_COUNT} Google reviews</span></div>
+    <img class="photo" src={photo.src} alt="A Blue Logic whole-home system installed in a Utah home" loading="eager" />
+    <div class="cap">A Blue Logic install in a Utah home, by our own team.</div>
+  </section>
+
+  <section data-step="zip" hidden>
+    <div class="progress"><i style="width:16%"></i></div><div class="step-label">1 of 5</div>
+    <h2 class="serif">What's your zip code?</h2>
+    <p class="lede">So we know your city's water and whether our team drives to you.</p>
+    <input type="text" id="pp-zip" inputmode="numeric" maxlength="5" placeholder="84096" autocomplete="postal-code" />
+    <div id="pp-zipmsg" class="note" hidden></div>
+    <div class="gap"><button class="btn btn-primary" id="pp-zipnext">Next</button></div>
+    <button class="back" data-go="start">← Back</button>
+  </section>
+
+  <section data-step="source" hidden>
+    <div class="progress"><i style="width:32%"></i></div><div class="step-label">2 of 5</div>
+    <h2 class="serif">Where does your water come from?</h2>
+    <div class="choices">
+      <button class="choice" data-pick="source" data-v="city"><span>City water<small>You get a water bill from the city or a district</small></span></button>
+      <button class="choice" data-pick="source" data-v="well"><span>A private well</span></button>
+      <button class="choice" data-pick="source" data-v="unsure"><span>Not sure</span></button>
+    </div>
+    <button class="back" data-go="zip">← Back</button>
+  </section>
+
+  <section data-step="well" hidden>
+    <span class="pill">Well water</span>
+    <h2 class="serif">Well water has to be tested before anyone can size a system.</h2>
+    <p>Every well is different, and a system sized from a guess is the expensive kind. Here is how it works with us:</p>
+    <div class="card">
+      <h3>1. We test it</h3>
+      <p>At your kitchen sink we measure hardness and total dissolved solids, and we tell you if a certified lab test is worth doing for anything else.</p>
+      <h3>2. You get a written, out-the-door price</h3>
+      <p>Well systems use the same lineup: Blue Logic Filtration is <b>${PRICES.filtration.toLocaleString()}</b>, and UV purification, which we recommend on well water, is <b>$799</b>. Your results decide the final system.</p>
+      <h3>3. Our own team installs it</h3>
+      <p id="pp-wellarea"></p>
+    </div>
+    <button class="btn btn-primary" data-go="book">Book my free water test</button>
+    <a class="btn btn-ghost js-text" href="#" data-body="Hi Blue Logic, I'm on a well and have a question:">Text us a question</a>
+    <button class="back" data-go="source">← Back</button>
+  </section>
+
+  <section data-step="have" hidden>
+    <div class="progress"><i style="width:48%"></i></div><div class="step-label">3 of 5</div>
+    <h2 class="serif">What do you have now?</h2>
+    <div class="choices">
+      <button class="choice" data-pick="have" data-v="nothing"><span>Nothing yet</span></button>
+      <button class="choice" data-pick="have" data-v="softener"><span>A water softener</span></button>
+      <button class="choice" data-pick="have" data-v="filter"><span>A filter, pitcher or fridge filter</span></button>
+      <button class="choice" data-pick="have" data-v="newbuild"><span>It's a new build or I'm closing soon</span></button>
+    </div>
+    <button class="back" data-go="source">← Back</button>
+  </section>
+
+  <section data-step="bothers" hidden>
+    <div class="progress"><i style="width:64%"></i></div><div class="step-label">4 of 5</div>
+    <h2 class="serif">What do you want to fix?</h2>
+    <p class="lede">Pick all that apply.</p>
+    <div class="choices" id="pp-bothers">
+      <button class="choice" data-v="scale"><span class="box">✓</span><span>Spots, scale and crusty faucets</span></button>
+      <button class="choice" data-v="taste"><span class="box">✓</span><span>Chlorine taste and smell</span></button>
+      <button class="choice" data-v="drink"><span class="box">✓</span><span>Better drinking water at the kitchen tap</span></button>
+      <button class="choice" data-v="whatsin"><span class="box">✓</span><span>What's in it<small>Lead, arsenic, PFAS, fluoride and the rest</small></span></button>
+      <button class="choice" data-v="skin"><span class="box">✓</span><span>Dry skin and hair</span></button>
+    </div>
+    <div class="gap"><button class="btn btn-primary" data-go="size">Next</button></div>
+    <button class="back" data-go="have">← Back</button>
+  </section>
+
+  <section data-step="size" hidden>
+    <div class="progress"><i style="width:82%"></i></div><div class="step-label">5 of 5</div>
+    <h2 class="serif">How many bathrooms?</h2>
+    <div class="choices">
+      <button class="choice" data-pick="baths" data-v="2"><span>1 to 2</span></button>
+      <button class="choice" data-pick="baths" data-v="3"><span>3</span></button>
+      <button class="choice" data-pick="baths" data-v="4"><span>4 or more</span></button>
+    </div>
+    <div id="pp-closewrap" class="gap" hidden>
+      <label for="pp-close" class="step-label">Closing or move-in date (optional)</label>
+      <input type="date" id="pp-close" />
+    </div>
+    <button class="back" data-go="bothers">← Back</button>
+  </section>
+
+  <section data-step="result" hidden>
+    <div class="progress"><i style="width:100%"></i></div>
+    <span class="pill" id="pp-rcity">Your price</span>
+    <h2 class="serif" id="pp-rhead"></h2>
+    <div class="card"><div class="tag">Your water</div><p id="pp-rwater" style="margin:6px 0 0"></p></div>
+    <div id="pp-tiers"></div>
+
+    <div class="card">
+      <h3>Every Blue Logic price includes</h3>
+      <div class="incl">
+        <div>Installation by our own licensed team</div>
+        <div>Utah sales tax</div>
+        <div>5-year warranty on defects</div>
+        <div>10-year warranty on tank media</div>
+        <div>12 months on installation work</div>
+        <div>You own it outright. No lease</div>
+      </div>
+      <p class="fine">Any non-standard work, such as a long plumbing run or significant drywall, is discussed and priced with you before any work is done. Filters, membranes and salt are not covered by the warranty.</p>
+    </div>
+
+    <div class="card">
+      <h3>Comparing quotes? Ask every company the same five questions.</h3>
+      <ol class="qs">
+        <li>Is that price out the door, with installation and tax included, in writing?</li>
+        <li>Is it a softener, or does it filter too? Softening alone does not touch chlorine.</li>
+        <li>Is drinking water at the kitchen tap included, or extra?</li>
+        <li>Who installs it: your own team or a subcontractor? Who do I call in year three?</li>
+        <li>Do I own it, or is there a lease or a required service contract?</li>
+      </ol>
+      <p class="small">Have a written quote from someone else? Bring it to your water test and we'll go through both with you, line by line.</p>
+    </div>
+
+    <div class="card">
+      <h3><b class="stars">★★★★★</b> {rating} from {GOOGLE_REVIEW_COUNT} Google reviews</h3>
+      <div class="review">"Amazing follow up, super available, came in, did what he said he would do, charged me less than the other guy..."<b>Nate Affleck, Google review</b></div>
+      <div class="review">"We recently had a Blue Logic whole-home filtration system installed in our home. The difference is amazing! Our water tastes better, feels better, and the install was professional start to finish."<b>Travis Gibson, Google review</b></div>
+    </div>
+
+    <div class="offer" id="pp-offer">
+      <span class="pill">Through December 31</span>
+      <h3 class="serif">{OFFER_HEADLINE}</h3>
+      <p>{OFFER_SUBHEAD} Choose one.</p>
+      <p class="fine">{OFFER_DISCLOSURE}</p>
+    </div>
+
+    <div class="sticky">
+      <button class="btn btn-primary" data-go="book">Book my free water test</button>
+      <div class="row">
+        <a class="btn btn-ghost js-text" href="#" data-body="">Text us</a>
+        <a class="btn btn-ghost" href="tel:+18019802583">Call</a>
+        <button class="btn btn-ghost" id="pp-share">Send to my partner</button>
+      </div>
+    </div>
+    <button class="back" data-go="size">← Change my answers</button>
+  </section>
+
+  <section data-step="book" hidden>
+    <span class="pill">Free water test</span>
+    <h2 class="serif">Pick a time. We'll confirm your price at your kitchen sink.</h2>
+    <p class="lede">About 45 minutes. We test your water, look at where the system would go, and give you the final out-the-door price in writing. No pressure if it's not for you.</p>
+    <div id="pp-slotwrap">
+      <div id="pp-days" class="chips"></div>
+      <div id="pp-times" class="chips"></div>
+      <div id="pp-slotmsg" class="note" hidden></div>
+    </div>
+    <form id="pp-form" class="card" hidden>
+      <div class="tag" id="pp-picked"></div>
+      <div class="choices">
+        <input type="text" name="firstName" placeholder="First name" autocomplete="given-name" required />
+        <input type="text" name="lastName" placeholder="Last name" autocomplete="family-name" />
+        <input type="tel" name="phone" placeholder="Mobile number" autocomplete="tel" required />
+        <input type="email" name="email" placeholder="Email (optional)" autocomplete="email" />
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+        <label class="consent"><input type="checkbox" name="smsConsent" /> Text me about my appointment. Message and data rates may apply. Reply STOP to opt out.</label>
+      </div>
+      <button class="btn btn-primary" type="submit" id="pp-submit">Book this time</button>
+      <div id="pp-formmsg" class="note" hidden></div>
+    </form>
+    <button class="back" id="pp-bookback">← Back</button>
+  </section>
+
+  <section data-step="done" hidden>
+    <h2 class="serif">You're booked.</h2>
+    <p class="lede" id="pp-donetext"></p>
+    <p>We'll be in touch before your visit. Questions before then? <a href="tel:+18019802583">Call</a> or text (801) 980-2583.</p>
+  </section>
+
+  </main>
+  <footer class="pp-foot">BlueLogic LLP · Wasatch Front, Utah · Prices include standard installation and Utah sales tax.</footer>
+</div>
+
+<script define:vars={{ config }}>
+window.__PP = config;
+</script>
+
+<script>
+  const C = (window as any).__PP as {
+    api: string; phone: string; offerEnds: string;
+    prices: Record<string, number>;
+  };
+  const P = C.prices;
+  const usd = (n: number) => "$" + n.toLocaleString("en-US");
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  const $$ = (s: string) => Array.from(document.querySelectorAll(s)) as HTMLElement[];
+
+  type State = { zip: string; city: string; coverage: string; source: string; have: string; bothers: Set<string>; baths: string; start: string };
+  const state: State = { zip: "", city: "", coverage: "unknown", source: "", have: "", bothers: new Set(), baths: "3", start: "" };
+
+  function track(name: string, data: Record<string, unknown> = {}) {
+    const w = window as any;
+    try { w.gtag?.("event", name, data); } catch {}
+    try { w.fbq?.("trackCustom", name, data); } catch {}
+  }
+
+  // Service area, mirrored from the app's lib/leads/service-area.ts. The app
+  // re-checks it on every slot request and booking; this copy only sets the copy.
+  const INSIDE: Record<string, string> = {"84006":"Bingham Canyon","84009":"South Jordan","84020":"Draper","84044":"Magna","84047":"Midvale","84065":"Riverton","84070":"Sandy","84081":"West Jordan","84084":"West Jordan","84088":"West Jordan","84092":"Sandy","84093":"Sandy","84094":"Sandy","84095":"South Jordan","84096":"Herriman","84010":"Bountiful","84011":"Bountiful","84014":"Centerville","84015":"Clearfield","84016":"Clearfield","84025":"Farmington","84037":"Kaysville","84040":"Layton","84041":"Layton","84054":"North Salt Lake","84056":"Hill AFB","84075":"Syracuse","84087":"Woods Cross","84089":"Clearfield","84003":"American Fork","84004":"Alpine","84005":"Eagle Mountain","84013":"Cedar Fort","84042":"Lindon","84043":"Lehi","84045":"Saratoga Springs","84057":"Orem","84058":"Orem","84059":"Vineyard","84062":"Pleasant Grove","84097":"Orem","84601":"Provo","84602":"Provo","84603":"Provo","84604":"Provo","84605":"Provo","84606":"Provo","84029":"Grantsville","84074":"Tooele","84067":"Roy","84201":"Ogden","84244":"Ogden","84315":"Hooper","84401":"Ogden","84402":"Ogden","84403":"Ogden","84404":"Ogden","84405":"Ogden","84407":"Ogden","84408":"Ogden","84409":"Ogden","84412":"Ogden","84414":"North Ogden","84415":"Ogden","84310":"Eden","84317":"Huntsville","84633":"Goshen","84651":"Payson","84653":"Salem","84655":"Santaquin","84660":"Spanish Fork","84663":"Springville","84664":"Mapleton"};
+  const EDGE: Record<string, string> = {"84017":"Coalville","84032":"Heber City","84036":"Kamas","84060":"Park City","84098":"Park City","84071":"Stockton","84080":"Vernon"};
+
+  function classify(z: string): [string, string] {
+    if (INSIDE[z]) return ["inside", INSIDE[z]];
+    if (/^841\d\d$/.test(z)) return ["inside", "Salt Lake City"];
+    if (EDGE[z]) return ["edge", EDGE[z]];
+    if (/^84\d\d\d$/.test(z)) return ["outside", ""];
+    return ["outside", ""];
+  }
+  function areaLine(): string {
+    if (state.coverage === "inside") return `Good news: our own team installs in ${state.city}.`;
+    if (state.coverage === "edge") return `We do install in ${state.city}. It's a longer drive, so a person confirms your visit with you by text or phone.`;
+    return "That's outside the area our team drives to. We can ship the same system for a local plumber to install: shipping is $500 for Filtration or $1,000 for whole-home RO.";
+  }
+
+  function go(step: string) {
+    $$("section[data-step]").forEach((s) => (s.hidden = s.dataset.step !== step));
+    if (step === "size") $("#pp-closewrap").hidden = state.have !== "newbuild";
+    if (step === "result") render();
+    if (step === "well") $("#pp-wellarea").textContent = areaLine();
+    if (step === "book") loadSlots();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $$("[data-go]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.track) track("CalculatorStart");
+    go(b.dataset.go!);
+  }));
+
+  const zipEl = $("#pp-zip") as HTMLInputElement;
+  zipEl.addEventListener("input", () => {
+    zipEl.value = zipEl.value.replace(/\D/g, "");
+    const m = $("#pp-zipmsg");
+    if (zipEl.value.length === 5) {
+      const [cov, city] = classify(zipEl.value);
+      Object.assign(state, { zip: zipEl.value, coverage: cov, city });
+      m.textContent = areaLine(); m.hidden = false;
+    } else m.hidden = true;
+  });
+  $("#pp-zipnext").addEventListener("click", () => (state.zip.length === 5 ? go("source") : zipEl.focus()));
+
+  $$("[data-pick]").forEach((b) => b.addEventListener("click", () => {
+    const key = b.dataset.pick as "source" | "have" | "baths";
+    (state as any)[key] = b.dataset.v;
+    if (key === "source") go(b.dataset.v === "well" ? "well" : "have");
+    if (key === "have") go("bothers");
+    if (key === "baths") go("result");
+  }));
+  $$("#pp-bothers .choice").forEach((b) => b.addEventListener("click", () => {
+    const v = b.dataset.v!; b.classList.toggle("on");
+    state.bothers.has(v) ? state.bothers.delete(v) : state.bothers.add(v);
+  }));
+
+  type Tier = { name: string; price: number; blurb: string; does: string[]; doesnt: string[] };
+  const T: Record<string, Tier> = {
+    softener: { name: "Blue Logic Softener", price: P.softener, blurb: "Soft water that ends hard-water scale and spots.",
+      does: ["Ends scale on faucets, glass and inside appliances", "Protects the water heater", "Customers tell us their skin and hair feel softer"],
+      doesnt: ["Does not filter. Chlorine taste and smell stay", "No drinking water system included"] },
+    essential: { name: "Blue Logic Essential Filtration", price: P.essential, blurb: "Whole-home softening plus carbon for chlorine taste and odor at every tap.",
+      does: ["Ends scale on faucets, glass and inside appliances", "Chlorine taste and smell gone at every tap, showers included"],
+      doesnt: [`Under-sink RO not included. Add it for ${usd(P.essentialRo)}`] },
+    filtration: { name: "Blue Logic Filtration", price: P.filtration, blurb: "Whole-home softening and filtration in one self-cleaning tank, plus an under-sink RO with its own tap at the kitchen sink.",
+      does: ["Everything the Softener does", "Chlorine and chloramine taste and smell gone at every tap, showers included", "Sediment and rust filtered out", "Helps reduce PFAS, VOCs and pesticides at every tap", "Under-sink RO at the kitchen tap removes lead, arsenic, fluoride, nitrates and PFAS from your drinking water"],
+      doesnt: ["Showers and other taps get filtered water, not RO water"] },
+    purification: { name: "Blue Logic Purification System", price: P.purification, blurb: "Whole-home reverse osmosis: purified water at every tap at normal pressure.",
+      does: ["Everything Filtration does", "Removes lead, arsenic, fluoride, nitrates, PFAS and dissolved solids at every tap", "165-gallon food-grade storage and a constant-pressure pump"],
+      doesnt: ["Needs room for the storage tank; we check the space at your visit"] },
+    ro: { name: "Under-Sink RO", price: P.ro, blurb: "Drinking water at the kitchen tap. Works alongside the softener you already have.",
+      does: ["Removes lead, arsenic, fluoride, nitrates and PFAS from drinking water", "600 gallons a day, its own faucet, no tank"],
+      doesnt: ["Kitchen tap only. Showers and other taps are unchanged"] },
+  };
+
+  function plan(): { lead: Tier; others: Tier[] } {
+    const b = state.bothers;
+    const wholeHome = b.has("scale") || b.has("taste") || b.has("skin");
+    const filt = { ...T.filtration };
+    if (state.baths === "4") { filt.price = P.filtrationLarge; filt.name = "Blue Logic Filtration, sized for larger homes"; }
+    if (state.have === "softener" && !b.has("taste") && (b.has("drink") || !wholeHome)) return { lead: T.ro, others: [filt, T.purification] };
+    if (b.size === 1 && b.has("drink")) return { lead: T.ro, others: [filt, T.essential] };
+    if (b.size === 1 && b.has("scale")) return { lead: T.softener, others: [T.essential, filt] };
+    return { lead: filt, others: [T.essential, T.softener, T.purification] };
+  }
+
+  function tierHTML(t: Tier, lead: boolean): string {
+    const li = (xs: string[]) => xs.map((x) => `<li>${x}</li>`).join("");
+    const label = lead ? '<div class="tag">Most homes like yours choose</div>' : t === T.essential ? '<div class="tag">To spend less</div>' : "";
+    return `<div class="tier ${lead ? "lead" : ""}">${label}
+      <div class="top"><div class="name">${t.name}</div><div class="amt">${usd(t.price)}</div></div>
+      <p>${t.blurb}</p><ul class="does">${li(t.does)}</ul><ul class="doesnt">${li(t.doesnt)}</ul>
+      ${lead ? '<div class="otd">Out the door: installed, Utah sales tax included.</div>' : ""}</div>`;
+  }
+
+  function render() {
+    const p = plan();
+    $("#pp-rcity").textContent = state.city ? `Your price in ${state.city}` : "Your price";
+    $("#pp-rhead").textContent = `Most homes like yours choose ${p.lead.name.replace(", sized for larger homes", "")}`;
+    const water = state.city === "Salt Lake City"
+      ? "Salt Lake City's own water report puts hardness at 7.1 to 28.6 grains per gallon, depending on the source. That's hard water, and it's treated with chlorine."
+      : `Wasatch Front water runs about 7 to 28 grains per gallon of hardness, depending on the city and source${state.city ? `. We'll measure ${state.city}'s exactly at your sink` : ""}. City water here is treated with chlorine or chloramine.`;
+    $("#pp-rwater").textContent = water + (state.coverage !== "inside" ? " " + areaLine() : "");
+    let html = tierHTML(p.lead, true) + '<p class="step-label" style="margin:16px 0 0">Also compare</p>' + p.others.map((t) => tierHTML(t, false)).join("");
+    if (state.have === "newbuild") {
+      const d = ($("#pp-close") as HTMLInputElement).value;
+      html += `<div class="note">New home${d ? ` closing ${new Date(d + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}` : ""}: we'll schedule your install around your move-in, and work with your builder if a loop is already roughed in.</div>`;
+    }
+    $("#pp-tiers").innerHTML = html;
+    $("#pp-offer").hidden = Date.now() >= Date.parse(C.offerEnds + "T23:59:59-07:00");
+    const body = `Hi Blue Logic, I used your price page (zip ${state.zip}). ${p.lead.name} at ${usd(p.lead.price)} looks right. I have a question:`;
+    $$(".js-text").forEach((a) => ((a as HTMLAnchorElement).href = `sms:${C.phone}?&body=${encodeURIComponent(a.dataset.body || body)}`));
+    track("PriceShown", { zip: state.zip, system: p.lead.name, value: p.lead.price, currency: "USD" });
+  }
+  $$(".js-text").forEach((a) => ((a as HTMLAnchorElement).href = `sms:${C.phone}?&body=${encodeURIComponent(a.dataset.body || "Hi Blue Logic, I have a question:")}`));
+
+  $("#pp-share").addEventListener("click", () => {
+    const p = plan();
+    const text = `Look at this: ${p.lead.name}, ${usd(p.lead.price)} out the door, installed with tax. Free water test to confirm.`;
+    const nav = navigator as any;
+    if (nav.share) nav.share({ title: "Blue Logic price", text, url: location.href }).catch(() => {});
+    else location.href = `sms:?&body=${encodeURIComponent(text + " " + location.href)}`;
+  });
+
+  // ---- booking ----
+  $("#pp-bookback").addEventListener("click", () => go(state.source === "well" ? "well" : "result"));
+
+  async function loadSlots() {
+    const days = $("#pp-days"), times = $("#pp-times"), msg = $("#pp-slotmsg");
+    days.innerHTML = ""; times.innerHTML = ""; $("#pp-form").hidden = true;
+    msg.hidden = false; msg.textContent = "Checking Jared's calendar…";
+    if (state.coverage !== "inside") {
+      msg.innerHTML = `${areaLine()} <a href="sms:${C.phone}">Text us</a> or <a href="tel:${C.phone}">call (801) 980-2583</a> and we'll set it up with you.`;
+      return;
+    }
+    try {
+      const r = await fetch(`${C.api}/slots?zip=${state.zip}`);
+      const data = await r.json();
+      if (!r.ok || data.coverage !== "inside" || !data.slots?.length) throw new Error("none");
+      msg.hidden = true;
+      const byDay = new Map<string, { start: string; label: string }[]>();
+      for (const s of data.slots) { if (!byDay.has(s.day)) byDay.set(s.day, []); byDay.get(s.day)!.push(s); }
+      const showDay = (day: string) => {
+        $$("#pp-days .chip").forEach((c) => c.classList.toggle("on", c.dataset.day === day));
+        times.innerHTML = "";
+        for (const s of byDay.get(day)!) {
+          const b = document.createElement("button");
+          b.className = "chip"; b.type = "button"; b.textContent = s.label.split(", ").pop()!;
+          b.addEventListener("click", () => {
+            $$("#pp-times .chip").forEach((c) => c.classList.remove("on")); b.classList.add("on");
+            state.start = s.start; $("#pp-picked").textContent = s.label; $("#pp-form").hidden = false;
+            $("#pp-form").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          times.appendChild(b);
+        }
+      };
+      for (const [day, slots] of byDay) {
+        const b = document.createElement("button");
+        b.className = "chip"; b.type = "button"; b.dataset.day = day;
+        b.textContent = slots[0].label.split(", ").slice(0, 2).join(", ");
+        b.addEventListener("click", () => showDay(day));
+        days.appendChild(b);
+      }
+      showDay([...byDay.keys()][0]);
+    } catch {
+      msg.innerHTML = `We couldn't load open times just now. <a href="sms:${C.phone}">Text us</a> or <a href="tel:${C.phone}">call (801) 980-2583</a> and we'll book you.`;
+    }
+  }
+
+  $("#pp-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement, fd = new FormData(f), out = $("#pp-formmsg"), btn = $("#pp-submit") as HTMLButtonElement;
+    const p = plan();
+    btn.disabled = true; btn.textContent = "Booking…"; out.hidden = true;
+    try {
+      const r = await fetch(`${C.api}/book`, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          firstName: fd.get("firstName"), lastName: fd.get("lastName"), phone: fd.get("phone"), email: fd.get("email"),
+          company: fd.get("company"), smsConsent: fd.get("smsConsent") === "on", zip: state.zip, start: state.start,
+          summary: `${p.lead.name} ${usd(p.lead.price)}; has: ${state.have || "n/a"}; wants: ${[...state.bothers].join(", ") || "n/a"}; ${state.source || "city"} water; ${state.baths} baths`,
+        }),
+      });
+      const data = await r.json();
+      if (r.ok && data.ok) {
+        track("Schedule", { zip: state.zip, system: p.lead.name, value: p.lead.price, currency: "USD" });
+        $("#pp-donetext").textContent = `Your free water test is on ${data.label}. We'll bring the meters and your out-the-door price in writing.`;
+        go("done"); return;
+      }
+      if (data.reason === "slot_taken") { out.textContent = "Someone just took that time. Here are the times still open."; out.hidden = false; loadSlots(); }
+      else { out.textContent = data.error || "We couldn't book that. Please text or call (801) 980-2583."; out.hidden = false; }
+    } catch {
+      out.textContent = "We couldn't book that just now. Please text or call (801) 980-2583."; out.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = "Book this time"; }
+  });
+</script>
+
+<style is:global>
+  .pp{--obs:oklch(0.2 0.02 270);--obs-l:oklch(0.4 0.02 270);--mut:oklch(0.5 0.02 270);--gl:oklch(0.62 0.11 220);--gl-d:oklch(0.5 0.11 225);--gl-l:oklch(0.93 0.035 220);--qz:oklch(0.97 0.008 90);--ln:oklch(0.9 0.01 250);--ok:oklch(0.6 0.13 150);--no:oklch(0.62 0.02 270);
+    background:var(--qz);color:var(--obs);min-height:100vh;font-family:Inter,system-ui,sans-serif}
+  .pp *{box-sizing:border-box}
+  .pp [hidden]{display:none!important}
+  .pp-head{display:flex;align-items:center;justify-content:space-between;max-width:640px;margin:0 auto;padding:14px 20px}
+  .pp-head img{height:46px;width:auto}
+  .pp-tel{color:var(--obs);text-decoration:none;font-weight:600;font-size:14px}
+  .pp-main{max-width:640px;margin:0 auto;padding:0 20px 60px}
+  .pp .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .pp h1{font-size:44px;line-height:1.05;margin:18px 0 12px}
+  .pp h2{font-size:32px;line-height:1.1;margin:6px 0 10px}
+  .pp h3{font-size:18px;margin:0 0 6px;font-weight:700}
+  .pp p{margin:0 0 12px}
+  .pp .lede{font-size:18px;color:var(--obs-l)}
+  .pp .small{font-size:15px;margin-top:10px}
+  .pp .card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px;margin:14px 0}
+  .pp .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gl-d);background:var(--gl-l);border-radius:99px;padding:4px 10px}
+  .pp .btn{display:block;width:100%;border:0;border-radius:99px;padding:16px 20px;font:600 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+  .pp .btn-primary{background:var(--gl-d);color:#fff}
+  .pp .btn-primary:disabled{opacity:.6}
+  .pp .btn-ghost{background:#fff;color:var(--obs);border:1.5px solid var(--ln)}
+  .pp .btn+.btn{margin-top:10px}
+  .pp .row{display:flex;gap:10px;margin-top:10px}
+  .pp .row .btn{margin:0;font-size:15px;padding:14px 10px}
+  .pp .gap{margin-top:14px}
+  .pp .trust{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--obs-l);margin:14px 0 4px}
+  .pp .trust>span:before{content:"✓ ";color:var(--ok);font-weight:700}
+  .pp .stars{color:#f2b01e;letter-spacing:2px;font-weight:400}
+  .pp .progress{height:4px;background:var(--ln);border-radius:4px;margin:18px 0 8px;overflow:hidden}
+  .pp .progress i{display:block;height:100%;background:var(--gl)}
+  .pp .step-label{font-size:13px;color:var(--mut)}
+  .pp .back{background:none;border:0;color:var(--mut);font:500 14px Inter;cursor:pointer;padding:0;margin-top:14px}
+  .pp .choices{display:grid;gap:10px;margin-top:14px}
+  .pp .choice{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:15px 16px;font:500 16px Inter;color:var(--obs);cursor:pointer}
+  .pp .choice.on{border-color:var(--gl-d);background:var(--gl-l)}
+  .pp .choice small{display:block;color:var(--mut);font-weight:400;font-size:13.5px}
+  .pp .choice .box{flex:0 0 22px;height:22px;border-radius:6px;border:1.5px solid var(--ln);display:grid;place-items:center;font-size:14px;color:#fff}
+  .pp .choice.on .box{background:var(--gl-d);border-color:var(--gl-d)}
+  .pp input[type=text],.pp input[type=tel],.pp input[type=email],.pp input[type=date]{width:100%;font:500 18px Inter;padding:14px 16px;border:1.5px solid var(--ln);border-radius:14px;background:#fff;color:var(--obs)}
+  .pp .hp{position:absolute;left:-9999px;width:1px;height:1px}
+  .pp .consent{display:flex;gap:10px;font-size:13.5px;color:var(--obs-l);align-items:flex-start}
+  .pp .note{font-size:14px;color:var(--obs-l);background:var(--gl-l);border-radius:12px;padding:12px 14px;margin-top:12px}
+  .pp .tier{border:1.5px solid var(--ln);border-radius:16px;padding:18px;margin-top:12px;background:#fff}
+  .pp .tier.lead{border-color:var(--gl-d);box-shadow:0 0 0 3px var(--gl-l)}
+  .pp .tier .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .pp .tier .name{font-weight:700;font-size:17px}
+  .pp .tier .amt{font-family:"Instrument Serif",Georgia,serif;font-size:30px;white-space:nowrap}
+  .pp .tier p{font-size:14.5px;color:var(--obs-l);margin:6px 0 8px}
+  .pp ul.does,.pp ul.doesnt{list-style:none;padding:0;margin:4px 0 0;font-size:14px}
+  .pp ul.does li:before{content:"✓  ";color:var(--ok);font-weight:700}
+  .pp ul.doesnt li{color:var(--no)}
+  .pp ul.doesnt li:before{content:"–  ";font-weight:700}
+  .pp .tag{font-size:12px;font-weight:600;color:var(--gl-d);text-transform:uppercase;letter-spacing:.04em}
+  .pp .otd{font-size:13.5px;color:var(--mut);margin-top:8px}
+  .pp .incl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:14.5px;margin-top:8px}
+  .pp .incl div:before{content:"✓ ";color:var(--ok);font-weight:700}
+  .pp .review{border-left:3px solid var(--gl);padding:2px 0 2px 12px;margin:12px 0;font-size:15px}
+  .pp .review b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-top:4px}
+  .pp .offer{background:var(--obs);color:#fff;border-radius:18px;padding:20px;margin:14px 0}
+  .pp .offer .pill{background:rgba(255,255,255,.14);color:#fff}
+  .pp .offer h3{font-size:28px;margin:10px 0 6px}
+  .pp .offer p{color:rgba(255,255,255,.85);margin:0}
+  .pp .fine{font-size:12px;line-height:1.45;color:var(--mut);margin-top:10px}
+  .pp .offer .fine{color:rgba(255,255,255,.7);margin-top:10px}
+  .pp .photo{width:100%;height:auto;border-radius:18px;display:block;margin:14px 0 4px}
+  .pp .cap{font-size:13px;color:var(--mut)}
+  .pp ol.qs{list-style:decimal;padding-left:20px;margin:8px 0 0;font-size:15px}
+  .pp ol.qs li{margin-bottom:6px}
+  .pp .sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--qz) 30%);padding:18px 0 14px;margin-top:8px}
+  .pp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .pp .chip{background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:10px 14px;font:500 15px Inter;color:var(--obs);cursor:pointer}
+  .pp .chip.on{border-color:var(--gl-d);background:var(--gl-l)}
+  .pp-foot{max-width:640px;margin:0 auto;padding:10px 20px 40px;font-size:13px;color:oklch(0.5 0.02 270)}
+  @media (max-width:480px){.pp h1{font-size:38px}.pp .incl{grid-template-columns:1fr}}
+</style>
+</Layout>

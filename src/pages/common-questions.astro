@@ -6,6 +6,7 @@ import utilityRoomStorageImg from "../assets/real/installs/purification-system-b
 import OfferBanner from "../components/OfferBanner.astro";
 import {
   PRICES,
+  ESSENTIAL_RO_ADD_ON,
   PRICE_NOTE,
   PRICE_RANGE,
   offerActive,
@@ -52,7 +53,7 @@ const faqs: FAQ[] = [
   {
     question: "How much does a Blue Logic system cost?",
     answer:
-      `${PRICE_RANGE} The Blue Logic Softener is ${usd(PRICES.softener)}, Blue Logic Filtration (with under-sink RO) is ${usd(PRICES.filtration)}, and the Blue Logic Purification System is ${usd(PRICES.purification)}. ${PRICE_NOTE} Any non-standard work, such as long plumbing runs or significant drywall work, is discussed with you before any work is done. <a href='/free-water-test/#schedule' ${L}>Schedule your free water test for a transparent quote</a>.`,
+      `${PRICE_RANGE} The Blue Logic Softener is ${usd(PRICES.softener)}, Blue Logic Essential Filtration is ${usd(PRICES.essential)} (under-sink RO adds on for ${usd(ESSENTIAL_RO_ADD_ON)}), Blue Logic Filtration (with under-sink RO) is ${usd(PRICES.filtration)}, and the Blue Logic Purification System is ${usd(PRICES.purification)}. ${PRICE_NOTE} Any non-standard work, such as long plumbing runs or significant drywall work, is discussed with you before any work is done. <a href='/free-water-test/#schedule' ${L}>Schedule your free water test for a transparent quote</a>.`,
   },
   {
     question: "How long does installation take?",
