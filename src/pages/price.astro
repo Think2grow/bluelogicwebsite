@@ -86,7 +86,7 @@ const rating = GOOGLE_RATING.toFixed(1);
     <p>Every well is different, and a system sized from a guess is the expensive kind. Here is how it works with us:</p>
     <div class="card">
       <h3>1. We test it</h3>
-      <p>At your kitchen sink we measure hardness and total dissolved solids, and we tell you if a certified lab test is worth doing for anything else.</p>
+      <p>At your kitchen sink we measure hardness, total dissolved solids and chlorine. On a private well we also strongly recommend a full certified lab test before choosing a system; if you go ahead with Blue Logic, what you paid for the lab test is credited toward your system.</p>
       <h3>2. You get a written, out-the-door price</h3>
       <p>Well systems use the same lineup: Blue Logic Filtration is <b>${PRICES.filtration.toLocaleString()}</b>, and UV purification, which we recommend on well water, is <b>$799</b>. Your results decide the final system.</p>
       <h3>3. Our own team installs it</h3>
@@ -198,7 +198,7 @@ const rating = GOOGLE_RATING.toFixed(1);
   <section data-step="book" hidden>
     <span class="pill">Free water test</span>
     <h2 class="serif">Pick a time. We'll confirm your price at your kitchen sink.</h2>
-    <p class="lede">About 45 minutes. We test your water, look at where the system would go, and give you the final out-the-door price in writing. No pressure if it's not for you.</p>
+    <p class="lede">The test takes about 20 minutes at your kitchen sink. Then we look at where the system would go and give you your out-the-door price in writing. No pressure if it's not for you.</p>
     <div id="pp-slotwrap">
       <div id="pp-days" class="chips"></div>
       <div id="pp-times" class="chips"></div>
@@ -210,9 +210,9 @@ const rating = GOOGLE_RATING.toFixed(1);
         <input type="text" name="firstName" placeholder="First name" autocomplete="given-name" required />
         <input type="text" name="lastName" placeholder="Last name" autocomplete="family-name" />
         <input type="tel" name="phone" placeholder="Mobile number" autocomplete="tel" required />
-        <input type="email" name="email" placeholder="Email (optional)" autocomplete="email" />
+        <input type="email" name="email" placeholder="Email (if you'd rather not get texts)" autocomplete="email" />
         <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-        <label class="consent"><input type="checkbox" name="smsConsent" /> Text me about my appointment. Message and data rates may apply. Reply STOP to opt out.</label>
+        <label class="consent"><input type="checkbox" name="smsConsent" /> Text me a confirmation and a reminder before my visit (recommended). Message and data rates may apply. Reply STOP to opt out.</label>
       </div>
       <button class="btn btn-primary" type="submit" id="pp-submit">Book this time</button>
       <div id="pp-formmsg" class="note" hidden></div>
@@ -240,6 +240,10 @@ window.__PP = config;
     prices: Record<string, number>;
   };
   const P = C.prices;
+  // Where the visitor came from (ad, search, QR), kept for the booking note.
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("utm_source")) sessionStorage.setItem("pp_src", [qs.get("utm_source"), qs.get("utm_campaign"), qs.get("utm_content")].filter(Boolean).join("/").slice(0, 80));
+  const SRC = sessionStorage.getItem("pp_src") || (document.referrer ? new URL(document.referrer).hostname : "direct");
   const usd = (n: number) => "$" + n.toLocaleString("en-US");
   const $ = (s: string) => document.querySelector(s) as HTMLElement;
   const $$ = (s: string) => Array.from(document.querySelectorAll(s)) as HTMLElement[];
@@ -250,7 +254,8 @@ window.__PP = config;
   function track(name: string, data: Record<string, unknown> = {}) {
     const w = window as any;
     try { w.gtag?.("event", name, data); } catch {}
-    try { w.fbq?.("trackCustom", name, data); } catch {}
+    const STANDARD: Record<string, string> = { Schedule: "Schedule" };
+    try { STANDARD[name] ? w.fbq?.("track", STANDARD[name], data) : w.fbq?.("trackCustom", name, data); } catch {}
   }
 
   // Service area, mirrored from the app's lib/leads/service-area.ts. The app
@@ -364,7 +369,7 @@ window.__PP = config;
     $("#pp-offer").hidden = Date.now() >= Date.parse(C.offerEnds + "T23:59:59-07:00");
     const body = `Hi Blue Logic, I used your price page (zip ${state.zip}). ${p.lead.name} at ${usd(p.lead.price)} looks right. I have a question:`;
     $$(".js-text").forEach((a) => ((a as HTMLAnchorElement).href = `sms:${C.phone}?&body=${encodeURIComponent(a.dataset.body || body)}`));
-    track("PriceShown", { zip: state.zip, system: p.lead.name, value: p.lead.price, currency: "USD" });
+    track("PriceShown", { system: p.lead.name, value: p.lead.price, currency: "USD" });
   }
   $$(".js-text").forEach((a) => ((a as HTMLAnchorElement).href = `sms:${C.phone}?&body=${encodeURIComponent(a.dataset.body || "Hi Blue Logic, I have a question:")}`));
 
@@ -425,6 +430,9 @@ window.__PP = config;
     e.preventDefault();
     const f = e.target as HTMLFormElement, fd = new FormData(f), out = $("#pp-formmsg"), btn = $("#pp-submit") as HTMLButtonElement;
     const p = plan();
+    if (fd.get("smsConsent") !== "on" && !String(fd.get("email") || "").trim()) {
+      out.textContent = "Tick the text box or add an email, so we can confirm your visit and remind you the day before."; out.hidden = false; return;
+    }
     btn.disabled = true; btn.textContent = "Booking…"; out.hidden = true;
     try {
       const r = await fetch(`${C.api}/book`, {
@@ -432,12 +440,12 @@ window.__PP = config;
         body: JSON.stringify({
           firstName: fd.get("firstName"), lastName: fd.get("lastName"), phone: fd.get("phone"), email: fd.get("email"),
           company: fd.get("company"), smsConsent: fd.get("smsConsent") === "on", zip: state.zip, start: state.start,
-          summary: `${p.lead.name} ${usd(p.lead.price)}; has: ${state.have || "n/a"}; wants: ${[...state.bothers].join(", ") || "n/a"}; ${state.source || "city"} water; ${state.baths} baths`,
+          summary: `${p.lead.name} ${usd(p.lead.price)}; has: ${state.have || "n/a"}; wants: ${[...state.bothers].join(", ") || "n/a"}; ${state.source || "city"} water; ${state.baths} baths; from: ${SRC}`,
         }),
       });
       const data = await r.json();
       if (r.ok && data.ok) {
-        track("Schedule", { zip: state.zip, system: p.lead.name, value: p.lead.price, currency: "USD" });
+        track("Schedule", { system: p.lead.name, value: p.lead.price, currency: "USD" });
         $("#pp-donetext").textContent = `Your free water test is on ${data.label}. We'll bring the meters and your out-the-door price in writing.`;
         go("done"); return;
       }
