@@ -27,7 +27,7 @@ import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "../data/google-reviews";
 export const prerender = true;
 
 const photo = await getImage({ src: systemPhoto, width: 1000 });
-const underSinkRo = ADD_ONS.find((a) => a.name === "Under-Sink RO")?.price ?? 999;
+const underSinkRo = ADD_ONS.find((a) => a.name === "Under-Sink RO")?.price ?? 1299;
 const config = {
   api: "https://app.bluelogicwater.com/api/public/consult",
   phone: "+18019802583",
@@ -315,15 +315,15 @@ window.__PP = config;
       doesnt: ["Does not filter. Chlorine taste and smell stay", "No drinking water system included"] },
     essential: { name: "Blue Logic Essential Filtration", price: P.essential, blurb: "Whole-home softening plus carbon for chlorine taste and odor at every tap.",
       does: ["Ends scale on faucets, glass and inside appliances", "Chlorine taste and smell gone at every tap, showers included"],
-      doesnt: [`Under-sink RO not included. Add it for ${usd(P.essentialRo)}`] },
+      doesnt: [`Under-sink RO not included. Add it for ${usd(P.essentialRo)}, with a leak detector under the sink`] },
     filtration: { name: "Blue Logic Filtration", price: P.filtration, blurb: "Whole-home softening and filtration in one self-cleaning tank, plus an under-sink RO with its own tap at the kitchen sink.",
-      does: ["Everything the Softener does", "Chlorine and chloramine taste and smell gone at every tap, showers included", "Sediment and rust filtered out", "Helps reduce PFAS, VOCs and pesticides at every tap", "Under-sink RO at the kitchen tap removes lead, arsenic, fluoride, nitrates and PFAS from your drinking water"],
+      does: ["Everything the Softener does", "Chlorine and chloramine taste and smell gone at every tap, showers included", "Sediment and rust filtered out", "Helps reduce PFAS, VOCs and pesticides at every tap", "Under-sink RO at the kitchen tap removes lead, arsenic, fluoride, nitrates and PFAS from your drinking water", "Includes a leak detector under the sink"],
       doesnt: ["Showers and other taps get filtered water, not RO water"] },
     purification: { name: "Blue Logic Purification System", price: P.purification, blurb: "Whole-home reverse osmosis: purified water at every tap at normal pressure.",
       does: ["Everything Filtration does", "Removes lead, arsenic, fluoride, nitrates, PFAS and dissolved solids at every tap", "165-gallon food-grade storage and a constant-pressure pump"],
       doesnt: ["Needs room for the storage tank; we check the space at your visit"] },
     ro: { name: "Under-Sink RO", price: P.ro, blurb: "Drinking water at the kitchen tap. Works alongside the softener you already have.",
-      does: ["Removes lead, arsenic, fluoride, nitrates and PFAS from drinking water", "600 gallons a day, its own faucet, no tank"],
+      does: ["Removes lead, arsenic, fluoride, nitrates and PFAS from drinking water", "600 gallons a day, its own faucet, no tank", "Includes a leak detector under the sink"],
       doesnt: ["Kitchen tap only. Showers and other taps are unchanged"] },
   };
 

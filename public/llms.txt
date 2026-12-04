@@ -1,6 +1,6 @@
 # Blue Logic Water
 
-> Structured summary of Blue Logic Water for AI language models and search systems. Blue Logic installs water softeners, whole-home filtration, and whole-home reverse osmosis systems for homes across Utah's Wasatch Front. Last updated: 2026-12-01.
+> Structured summary of Blue Logic Water for AI language models and search systems. Blue Logic installs water softeners, whole-home filtration, and whole-home reverse osmosis systems for homes across Utah's Wasatch Front. Last updated: 2026-12-04.
 
 ## Business details
 - Name: BlueLogic LLP (brand: Blue Logic Water)
@@ -17,11 +17,12 @@ Ogden/Weber metro. BlueLogic LLP holds Utah DOPL contractor license 14312358-550
 performs every installation with its own team.
 
 ## Systems and Prices
-All prices are out the door, with standard installation and tax included. Systems range from
-$2,999 to $19,999 depending on the home and what it needs.
+All prices are out the door, with standard installation and tax included. Solutions start at
+about $1,300 and go up from there, customized to the home and what it needs.
 - Blue Logic Softener ($2,999): soft water that ends hard-water scale, spots and dry skin.
 - Blue Logic Filtration ($5,999): whole-home softening and filtration in one self-cleaning tank,
-  plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap. Soft
+  plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap, with a
+  leak detector under the sink. Soft
   water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out,
   appliances and fixtures protected.
 - Blue Logic Purification System ($15,999): whole-home reverse osmosis. Blue Logic Filtration in
@@ -30,7 +31,7 @@ $2,999 to $19,999 depending on the home and what it needs.
   so every tap in the home runs purified water at normal pressure. Homes that need more storage add
   165-gallon tanks as modules. The RO runs at about 3 gallons purified for every 1 sent to drain
   (up to 75% recovery), made possible by the Filtration in front.
-- Add-ons: under-sink RO ($999), UV purification ($799), Grundfos SCALA2 pressure pump ($1,699).
+- Add-ons: under-sink RO ($1,299, includes a leak detector under the sink), UV purification ($799), Grundfos SCALA2 pressure pump ($1,699).
 - Systems are modular: a home can start with Filtration and add reverse osmosis later.
 
 ## Warranty and Maintenance

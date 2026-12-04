@@ -5,7 +5,7 @@ import Reviews from "../components/Reviews.astro";
 import { getFAQSchema, getBreadcrumbSchema } from "../utils/schema";
 import { PRICES, usd } from "../data/offer";
 
-const priceRange = "From about $1,000, customized to your home";
+const priceRange = "From about $1,300, customized to your home";
 
 export const prerender = true;
 const siteUrl = "https://www.bluelogicwater.com";
@@ -99,7 +99,7 @@ const schemas = [
             {
               q: "What is the installed price in writing, all-in?",
               context: "Quotes sometimes separate equipment from labor or exclude components like tanks and pumps. Always ask for a total installed price, in writing, before comparing.",
-              blueLogic: `From about $1,000 out the door, customized to your home, with standard installation and tax included. Confirmed in writing at the water test.`,
+              blueLogic: `From about $1,300 out the door, customized to your home, with standard installation and tax included. Confirmed in writing at the water test.`,
             },
           ].map((item) => (
             <div class="accountability-card">

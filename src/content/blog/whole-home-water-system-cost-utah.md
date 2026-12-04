@@ -2,7 +2,7 @@
 slug: whole-home-water-system-cost-utah
 title: "How Much Does a Whole-Home Water Treatment System Cost in Utah?"
 seoTitle: "Whole-Home Water System Cost in Utah"
-description: "Whole-home water softeners, filtration systems, and reverse osmosis in Utah range from under $1,000 to $20,000+. Blue Logic solutions start at about $1,000 out the door. Here's what you actually get at each price point."
+description: "Whole-home water softeners, filtration systems, and reverse osmosis in Utah range from under $1,000 to $20,000+. Blue Logic solutions start at about $1,300 out the door. Here's what you actually get at each price point."
 author: "Blue Logic Water"
 date: 2026-06-04
 image: "../../assets/real/installs/purification-system-branded.webp"
@@ -39,12 +39,12 @@ Every Blue Logic price below is out the door: standard installation and tax are 
 | System | Price | What it does |
 |---|---|---|
 | Blue Logic Softener | $2,999 | Soft water that ends hard-water scale, spots, and dry skin |
-| Blue Logic Filtration | $5,999 | Whole-home softening and filtration in one tank, plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap |
+| Blue Logic Filtration | $5,999 | Whole-home softening and filtration in one tank, plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap, with a leak detector under the sink |
 | Blue Logic Purification System | $15,999 | Whole-home reverse osmosis: Blue Logic Filtration in front, reverse osmosis, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump, so every tap runs purified water at normal pressure |
 
-**Add-ons:** Under-Sink RO $999 · UV Purification Add-On $799 · Grundfos SCALA2 Pressure Pump $1,699.
+**Add-ons:** Under-Sink RO $1,299 · UV Purification Add-On $799 · Grundfos SCALA2 Pressure Pump $1,699.
 
-Blue Logic solutions start at about $1,000 and go up from there, and every system is customized to what the home needs. Homes that need more purified water on hand add storage in 165-gallon modules (one, two, or more tanks).
+Blue Logic solutions start at about $1,300 and go up from there, and every system is customized to what the home needs. Homes that need more purified water on hand add storage in 165-gallon modules (one, two, or more tanks).
 
 **Current offer:** $250 off any new Blue Logic Softener, Filtration, or Purification system purchased by December 31, 2026.
 

@@ -179,7 +179,7 @@ export function getProductSchema(url: string): ProductSchema {
     "@type": "Product",
     name: "Blue Logic Water Treatment Systems",
     description:
-      "Blue Logic water treatment systems: Softener, Filtration with an under-sink RO, and the whole-home Purification System. From about $1,000 out the door, customized to the home, installation and tax included. 5-year warranty, 10 years on tank media. Serving the Wasatch Front.",
+      "Blue Logic water treatment systems: Softener, Filtration with an under-sink RO, and the whole-home Purification System. From about $1,300 out the door, customized to the home, installation and tax included. 5-year warranty, 10 years on tank media. Serving the Wasatch Front.",
     image: new URL("/3%20Blue%20Logic%20Water%20Logo-13.jpg", url).toString(),
     brand: {
       "@type": "Brand",
@@ -187,7 +187,7 @@ export function getProductSchema(url: string): ProductSchema {
     },
     offers: {
       "@type": "AggregateOffer",
-      lowPrice: "2999",
+      lowPrice: "1299",
       highPrice: "19999",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",

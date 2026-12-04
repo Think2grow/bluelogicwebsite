@@ -55,7 +55,7 @@ export const SYSTEMS = [
     name: "Blue Logic Filtration",
     price: PRICES.filtration,
     summary:
-      "Whole-home softening and filtration in one tank, plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap.",
+      "Whole-home softening and filtration in one tank, plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap, with a leak detector under the sink.",
   },
   {
     id: "purification",
@@ -71,12 +71,14 @@ export const SYSTEMS = [
     name: "Blue Logic Essential Filtration",
     price: PRICES.essential,
     summary:
-      "Whole-home softening plus carbon that takes out chlorine taste and odor at every tap. The under-sink RO is not included and adds on for $650.",
+      "Whole-home softening plus carbon that takes out chlorine taste and odor at every tap. The under-sink RO is not included and adds on for $650, with a leak detector under the sink.",
   },
 ] as const;
 
+// Under-Sink RO bought on its own (Scott, 2026-12-04): $1,299. Every install with an
+// under-sink RO includes a leak detector under the sink.
 export const ADD_ONS = [
-  { name: "Under-Sink RO", price: 999 },
+  { name: "Under-Sink RO", price: 1299 },
   { name: "UV Purification Add-On", price: 799 },
   { name: "Grundfos SCALA2 Pressure Pump", price: 1699 },
 ] as const;
@@ -84,10 +86,10 @@ export const ADD_ONS = [
 export const WARRANTY =
   "5-year warranty against defects in materials and workmanship, and a 10-year warranty on the media inside the treatment tank. Consumables such as filters, RO membranes and salt are not covered. Installation workmanship is warranted for 12 months.";
 
-// Price range (Scott, 2026-11-13): solutions start around $1,000 and go up from there;
+// Price range (Scott, 2026-11-13; floor moved with the RO price 2026-12-04): solutions start around $1,300 and go up from there;
 // every system is customized to the home, so there is no published ceiling.
 export const PRICE_RANGE =
-  "Blue Logic solutions start at about $1,000 and go up from there, and every system is customized to what your water and home need.";
+  "Blue Logic solutions start at about $1,300 and go up from there, and every system is customized to what your water and home need.";
 
 export function usd(n: number): string {
   return "$" + n.toLocaleString("en-US");
