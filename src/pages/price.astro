@@ -263,6 +263,12 @@ window.__PP = config;
   const INSIDE: Record<string, string> = {"84006":"Bingham Canyon","84009":"South Jordan","84020":"Draper","84044":"Magna","84047":"Midvale","84065":"Riverton","84070":"Sandy","84081":"West Jordan","84084":"West Jordan","84088":"West Jordan","84092":"Sandy","84093":"Sandy","84094":"Sandy","84095":"South Jordan","84096":"Herriman","84010":"Bountiful","84011":"Bountiful","84014":"Centerville","84015":"Clearfield","84016":"Clearfield","84025":"Farmington","84037":"Kaysville","84040":"Layton","84041":"Layton","84054":"North Salt Lake","84056":"Hill AFB","84075":"Syracuse","84087":"Woods Cross","84089":"Clearfield","84003":"American Fork","84004":"Alpine","84005":"Eagle Mountain","84013":"Cedar Fort","84042":"Lindon","84043":"Lehi","84045":"Saratoga Springs","84057":"Orem","84058":"Orem","84059":"Vineyard","84062":"Pleasant Grove","84097":"Orem","84601":"Provo","84602":"Provo","84603":"Provo","84604":"Provo","84605":"Provo","84606":"Provo","84029":"Grantsville","84074":"Tooele","84067":"Roy","84201":"Ogden","84244":"Ogden","84315":"Hooper","84401":"Ogden","84402":"Ogden","84403":"Ogden","84404":"Ogden","84405":"Ogden","84407":"Ogden","84408":"Ogden","84409":"Ogden","84412":"Ogden","84414":"North Ogden","84415":"Ogden","84310":"Eden","84317":"Huntsville","84633":"Goshen","84651":"Payson","84653":"Salem","84655":"Santaquin","84660":"Spanish Fork","84663":"Springville","84664":"Mapleton"};
   const EDGE: Record<string, string> = {"84017":"Coalville","84032":"Heber City","84036":"Kamas","84060":"Park City","84098":"Park City","84071":"Stockton","84080":"Vernon"};
 
+  // Combined sales tax by city, from the Utah State Tax Commission table the
+  // app uses (lib/paperwork/data/utah-tax-rates.json, Oct 1 to Dec 31, 2026).
+  // Prices already include tax; this only shows how much of the price is tax.
+  // A city not listed gets the plain "includes Utah sales tax" line.
+  const TAX: Record<string, number> = {"Alpine":0.0745,"American Fork":0.0745,"Bountiful":0.0725,"Cedar Fort":0.0735,"Centerville":0.0725,"Clearfield":0.0725,"Coalville":0.0765,"Draper":0.0745,"Eagle Mountain":0.0745,"Farmington":0.0725,"Goshen":0.0735,"Grantsville":0.07,"Heber City":0.0755,"Herriman":0.0745,"Hooper":0.0745,"Huntsville":0.0845,"Kamas":0.0765,"Kaysville":0.0725,"Layton":0.0725,"Lehi":0.0745,"Lindon":0.0745,"Magna":0.0745,"Mapleton":0.0745,"Midvale":0.0745,"North Ogden":0.0745,"North Salt Lake":0.0725,"Ogden":0.0745,"Orem":0.0745,"Park City":0.0955,"Payson":0.0745,"Pleasant Grove":0.0745,"Provo":0.0745,"Riverton":0.0745,"Roy":0.0745,"Salem":0.0735,"Salt Lake City":0.0845,"Sandy":0.0745,"Santaquin":0.0745,"Saratoga Springs":0.0745,"South Jordan":0.0745,"Spanish Fork":0.0745,"Springville":0.0745,"Stockton":0.076,"Syracuse":0.0725,"Tooele":0.07,"Vernon":0.066,"Vineyard":0.0745,"West Jordan":0.0745,"Woods Cross":0.0725};
+
   function classify(z: string): [string, string] {
     if (INSIDE[z]) return ["inside", INSIDE[z]];
     if (/^841\d\d$/.test(z)) return ["inside", "Salt Lake City"];
@@ -343,13 +349,19 @@ window.__PP = config;
     return { lead: filt, others: [T.essential, T.softener, T.purification] };
   }
 
+  function taxLine(price: number): string {
+    const r = state.coverage !== "outside" ? TAX[state.city] : undefined;
+    if (!r) return "Includes Utah sales tax. Nothing added at install.";
+    const tax = Math.round((price - price / (1 + r)) / 5) * 5;
+    return `Includes about ${usd(tax)} Utah sales tax for ${state.city}. Nothing added at install.`;
+  }
   function tierHTML(t: Tier, lead: boolean): string {
     const li = (xs: string[]) => xs.map((x) => `<li>${x}</li>`).join("");
     const label = lead ? '<div class="tag">Most homes like yours choose</div>' : t === T.essential ? '<div class="tag">To spend less</div>' : "";
     return `<div class="tier ${lead ? "lead" : ""}">${label}
-      <div class="top"><div class="name">${t.name}</div><div class="amt">${usd(t.price)}</div></div>
-      <p>${t.blurb}</p><ul class="does">${li(t.does)}</ul><ul class="doesnt">${li(t.doesnt)}</ul>
-      ${lead ? '<div class="otd">Out the door: installed, Utah sales tax included.</div>' : ""}</div>`;
+      <div class="top"><div class="name">${t.name}</div><div class="amt">${usd(t.price)} <span class="inst">installed</span></div></div>
+      <div class="taxline">${taxLine(t.price)}</div>
+      <p>${t.blurb}</p><ul class="does">${li(t.does)}</ul><ul class="doesnt">${li(t.doesnt)}</ul></div>`;
   }
 
   function render() {
@@ -511,7 +523,8 @@ window.__PP = config;
   .pp ul.doesnt li{color:var(--no)}
   .pp ul.doesnt li:before{content:"–  ";font-weight:700}
   .pp .tag{font-size:12px;font-weight:600;color:var(--gl-d);text-transform:uppercase;letter-spacing:.04em}
-  .pp .otd{font-size:13.5px;color:var(--mut);margin-top:8px}
+  .pp .amt .inst{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--obs)}
+  .pp .taxline{font-size:14px;font-weight:600;color:var(--gl-d);margin:4px 0 8px}
   .pp .incl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:14.5px;margin-top:8px}
   .pp .incl div:before{content:"✓ ";color:var(--ok);font-weight:700}
   .pp .review{border-left:3px solid var(--gl);padding:2px 0 2px 12px;margin:12px 0;font-size:15px}
