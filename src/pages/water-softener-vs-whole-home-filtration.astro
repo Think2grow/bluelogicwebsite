@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import LeadForm from "../components/LeadForm.astro";
 import { getFAQSchema, getBreadcrumbSchema, getBreadcrumbSchema as getSchema } from "../utils/schema";
-import { PRICES, PRICE_NOTE, usd } from "../data/offer";
+import { ESSENTIAL_RO_ADD_ON, PRICES, PRICE_NOTE, usd } from "../data/offer";
 import { Image } from "astro:assets";
 import filtrationClosetImg from "../assets/real/installs/filtration-laundry-corner.jpg";
 import purificationStorageImg from "../assets/real/installs/purification-system-with-storage.jpg";
@@ -214,7 +214,7 @@ const schemas = [
         </table>
       </div>
       <p class="text-xs text-muted-foreground mt-4 italic text-center">
-        Results depend on your specific water profile, confirmed at your free water test. PFAS, arsenic, and heavy metal reduction comes from reverse osmosis: at the kitchen tap with Filtration, at every tap with the Purification System. {PRICE_NOTE}
+        Want filtration for less? Blue Logic Essential Filtration ({usd(PRICES.essential)}) softens and takes out chlorine taste and odor at every tap, without the under-sink RO (add it for {usd(ESSENTIAL_RO_ADD_ON)}). Results depend on your specific water profile, confirmed at your free water test. PFAS, arsenic, and heavy metal reduction comes from reverse osmosis: at the kitchen tap with Filtration, at every tap with the Purification System. {PRICE_NOTE}
       </p>
     </div>
   </section>
