@@ -63,6 +63,7 @@ const left = week ? Math.max(0, week.capacity - week.taken) : 0;
   og={{ title: "You're invited: Blue Logic Fridays at Topgolf", description: "Four spots, first come, first served." }}
 >
 <div class="iv">
+  <div class="iv-sheet">
   <header class="iv-head">
     <a href="/"><img src={logo.src} alt="Blue Logic" width="46" height="51" /></a>
     <span class="pill">Invite only</span>
@@ -139,6 +140,7 @@ const left = week ? Math.max(0, week.capacity - week.taken) : 0;
   </main>
 
   <footer class="iv-foot">Blue Logic Water · Family-owned in Utah</footer>
+  </div>
 </div>
 
 {state === "open" && week && (
@@ -200,25 +202,28 @@ const left = week ? Math.max(0, week.capacity - week.taken) : 0;
 <style is:global>
   .iv{--obs:oklch(0.2 0.02 270);--obs-l:oklch(0.4 0.02 270);--mut:oklch(0.5 0.02 270);--gl:oklch(0.62 0.11 220);--gl-d:oklch(0.5 0.11 225);--gl-l:oklch(0.93 0.035 220);--qz:oklch(0.97 0.008 90);--ln:oklch(0.9 0.01 250);--ok:oklch(0.6 0.13 150);
     position:relative;isolation:isolate;background:#070b17;color:var(--obs);min-height:100vh;font-family:Inter,system-ui,sans-serif}
-  /* Original night driving range (public/invite/night-range.svg). Fixed behind the page; the cards scroll over it. */
-  .iv:before{content:"";position:fixed;inset:0;z-index:-1;background:#070b17 url(/invite/night-range.svg) center bottom/cover no-repeat}
-  .iv:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,23,.55),rgba(7,11,23,0) 45%)}
+  /* Topgolf Vineyard range photo (public/invite/range-bg.webp), supplied by Scott 2026-12-08, who accepted the image rights. Fixed behind the page. */
+  .iv:before{content:"";position:fixed;inset:0;z-index:-1;background:#4f7a3a url(/invite/range-bg.webp) center 70%/cover no-repeat}
+  .iv:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(7,11,23,.18)}
+  /* Everything sits on one card over the photo so it reads easily (Scott, 2026-12-08). */
+  .iv-sheet{max-width:640px;margin:32px auto;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:26px;box-shadow:0 24px 60px rgba(7,11,23,.35);overflow:hidden}
+  .iv-sheet .card:not(.when){background:var(--qz)}
   .iv *{box-sizing:border-box}
   .iv [hidden]{display:none!important}
-  .iv-head{display:flex;align-items:center;justify-content:space-between;max-width:600px;margin:0 auto;padding:14px 20px}
-  .iv-head a{display:inline-flex;background:#fff;border-radius:14px;padding:6px 8px}
-  .iv-head img{height:40px;width:auto}
-  .iv-main{max-width:600px;margin:0 auto;padding:8px 20px 40px}
+  .iv-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px 4px}
+  .iv-head a{display:inline-flex}
+  .iv-head img{height:46px;width:auto}
+  .iv-main{padding:8px 24px 8px}
   .iv .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
   .iv h1{font-size:46px;line-height:1.05;margin:8px 0 12px}
   .iv h2{font-size:28px;line-height:1.1;margin:0 0 10px}
   .iv p{margin:0 0 12px}
-  .iv .lede{font-size:18px;color:rgba(255,255,255,.86);text-shadow:0 1px 12px rgba(0,0,0,.5)}
-  .iv h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.5)}
-  .iv .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.82 0.09 220)}
-  .iv .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--obs);background:#fff;border-radius:99px;padding:5px 12px}
+  .iv .lede{font-size:18px;color:var(--obs-l)}
+  .iv h1{color:var(--obs)}
+  .iv .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gl-d)}
+  .iv .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--obs);border-radius:99px;padding:5px 12px}
   .iv .card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px;margin:16px 0}
-  .iv .when{background:rgba(10,16,34,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.14)}
+  .iv .when{background:var(--obs);color:#fff;border:0}
   .iv .when-row{display:flex;gap:16px;padding:8px 0;font-size:16px;line-height:1.4}
   .iv .when-row+.when-row{border-top:1px solid rgba(255,255,255,.12)}
   .iv .when .k{flex:0 0 56px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:oklch(0.8 0.08 220);padding-top:3px}
@@ -236,7 +241,7 @@ const left = week ? Math.max(0, week.capacity - week.taken) : 0;
   .iv .fine{font-size:12.5px;color:var(--mut);margin:12px 0 0;text-align:center}
   .iv .notice{border-left:4px solid var(--gl-d)}
   .iv .notice.ok{border-left-color:var(--ok)}
-  .iv-foot{max-width:600px;margin:0 auto;padding:10px 20px 40px;font-size:13px;color:rgba(255,255,255,.7)}
-  @media (max-width:480px){.iv h1{font-size:40px}.iv .grid2{grid-template-columns:1fr}}
+  .iv-foot{padding:4px 24px 22px;font-size:13px;color:var(--mut)}
+  @media (max-width:480px){.iv-sheet{margin:12px;border-radius:22px}.iv-head{padding:14px 16px 2px}.iv-main{padding:6px 16px 6px}.iv-foot{padding:4px 16px 18px}.iv .card{padding:18px}.iv h1{font-size:38px}.iv .grid2{grid-template-columns:1fr}}
 </style>
 </Layout>
