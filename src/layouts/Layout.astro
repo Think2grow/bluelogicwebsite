@@ -21,6 +21,7 @@ interface Props {
   og?: Partial<OpenGraphMetadata>; // Allow pages to customize Open Graph metadata
   noindex?: boolean;
   bare?: boolean; // Hide site Header/Footer for standalone funnel/landing pages
+  noChat?: boolean; // Leave out the LeadConnector chat widget (e.g. the Topgolf invite page)
 }
 
 const {
@@ -30,6 +31,7 @@ const {
   og = {},
   noindex = false,
   bare = false,
+  noChat = false,
 } = Astro.props;
 
 // Normalize site URL, always use www canonical
@@ -179,12 +181,14 @@ const allSchemas = schema
     {!bare && <Footer />}
 
     <!-- LeadConnector chat widget, deferred to end of body to protect LCP -->
-    <script
-      is:inline
-      src="https://widgets.leadconnectorhq.com/loader.js"
-      data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-      data-widget-id="69e6e0281024ff50c0585ab1"
-      defer
-    ></script>
+    {!noChat && (
+      <script
+        is:inline
+        src="https://widgets.leadconnectorhq.com/loader.js"
+        data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+        data-widget-id="69e6e0281024ff50c0585ab1"
+        defer
+      ></script>
+    )}
   </body>
 </html>
