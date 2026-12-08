@@ -10,7 +10,7 @@
 // rendered on every request so "full" is always current, and is noindex: it is
 // only ever reached from a link someone was sent.
 import Layout from "../../layouts/Layout.astro";
-import logo from "../../assets/Blue Logic Logo FINAL-02.png";
+import logo from "../../assets/Blue Logic Logo FINAL-03.png";
 
 export const prerender = false;
 
@@ -53,6 +53,9 @@ Astro.response.headers.set("Cache-Control", "no-store");
 if (state === "invalid") Astro.response.status = 404;
 
 const left = week ? Math.max(0, week.capacity - week.taken) : 0;
+const ogDescription = week
+  ? `${week.label} at ${week.time}, ${week.venue}. Four spots, first come, first served.`
+  : "Friday at 3:00 pm, Topgolf Vineyard. Four spots, first come, first served.";
 ---
 <Layout
   title="You're Invited | Blue Logic Fridays at Topgolf"
@@ -62,10 +65,11 @@ const left = week ? Math.max(0, week.capacity - week.taken) : 0;
   noChat
   og={{
     title: "You're invited: Topgolf with Blue Logic",
-    description: "Friday at 3:00 pm, Topgolf Vineyard. Four spots, first come, first served.",
+    description: ogDescription,
     // Link-preview card for the texted invite (Scott, 2026-12-08; built in Affinity,
     // source file on Scott's Desktop in topgolf-og).
-    image: "/invite/og-topgolf-with-blue-logic.png",
+    // -v2: new file name so phones that cached the first version fetch this one.
+    image: "/invite/og-topgolf-with-blue-logic-v2.png",
     imageWidth: "1200",
     imageHeight: "630",
     imageType: "image/png",
@@ -74,27 +78,30 @@ const left = week ? Math.max(0, week.capacity - week.taken) : 0;
 >
 <div class="iv">
   <div class="iv-sheet">
-  <header class="iv-head">
-    <a href="/"><img src={logo.src} alt="Blue Logic" width="46" height="51" /></a>
-    <span class="pill">Invite only</span>
+  <header class="iv-lockup" aria-label="Topgolf with Blue Logic">
+    <img class="tg" src="/invite/topgolf-logo-navy.svg" alt="Topgolf" width="160" height="117" />
+    <div class="with"><i></i><span class="serif">with</span><i></i></div>
+    <a href="/" class="bl"><img src={logo.src} alt="Blue Logic" width="150" height="88" /></a>
   </header>
 
   <main class="iv-main">
-    <span class="kicker">Blue Logic Fridays</span>
-    <h1 class="serif">You're invited to Topgolf.</h1>
+    <p class="eyebrow">You're invited</p>
+    {week ? (
+      <>
+        <h1 class="serif">{week.label}</h1>
+        <p class="at">{week.time} &middot; {week.venue}</p>
+        <a class="addr" href={week.mapsUrl} target="_blank" rel="noopener">{week.address}</a>
+      </>
+    ) : (
+      <h1 class="serif">Blue Logic Fridays</h1>
+    )}
+    <div class="rule"><i></i></div>
     <p class="lede">
       Every Friday afternoon we host a small group at Topgolf Vineyard, a chance to spend time with the people we work
       with and get to know them better. It's invite only, and the four spots go to the first four people who sign up.
     </p>
-
-    {week && (
-      <div class="card when">
-        <div class="when-row"><span class="k">When</span><span><b>{week.label}</b> at {week.time}</span></div>
-        <div class="when-row"><span class="k">Where</span><span><b>{week.venue}</b><br /><a href={week.mapsUrl} target="_blank" rel="noopener">{week.address}</a></span></div>
-        {state === "open" && (
-          <div class="when-row"><span class="k">Spots</span><span><b data-left>{left} of {week.capacity}</b> still open</span></div>
-        )}
-      </div>
+    {state === "open" && week && (
+      <p class="spots"><b data-left>{left} of {week.capacity}</b> spots still open</p>
     )}
 
     {(state === "full" || state === "started") && (
@@ -210,48 +217,58 @@ const left = week ? Math.max(0, week.capacity - week.taken) : 0;
 )}
 
 <style is:global>
-  .iv{--obs:oklch(0.2 0.02 270);--obs-l:oklch(0.4 0.02 270);--mut:oklch(0.5 0.02 270);--gl:oklch(0.62 0.11 220);--gl-d:oklch(0.5 0.11 225);--gl-l:oklch(0.93 0.035 220);--qz:oklch(0.97 0.008 90);--ln:oklch(0.9 0.01 250);--ok:oklch(0.6 0.13 150);
-    position:relative;isolation:isolate;background:#070b17;color:var(--obs);min-height:100vh;font-family:Inter,system-ui,sans-serif}
-  /* Topgolf Vineyard range photo (public/invite/range-bg.webp), supplied by Scott 2026-12-08, who accepted the image rights. Fixed behind the page. */
+  /* Premium invitation (Scott, 2026-12-08): the page continues the link-preview card,
+     cream stock, gold double rule, Topgolf with Blue Logic lockup, over the range photo. */
+  .iv{--navy:#193461;--ink:#1c2540;--ink-l:#4a5570;--mut:#7a8296;--gold:#b08d4f;--gold-l:#e9dcc2;--paper:#f7f2e8;--ln:#e4dccb;--ok:#3f8f63;
+    position:relative;isolation:isolate;background:#4f7a3a;color:var(--ink);min-height:100vh;font-family:Inter,system-ui,sans-serif}
+  /* Topgolf Vineyard range photo (public/invite/range-bg.webp), supplied by Scott 2026-12-08, who accepted the image rights. */
   .iv:before{content:"";position:fixed;inset:0;z-index:-1;background:#4f7a3a url(/invite/range-bg.webp) center 70%/cover no-repeat}
-  .iv:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(7,11,23,.18)}
-  /* Everything sits on one card over the photo so it reads easily (Scott, 2026-12-08). */
-  .iv-sheet{max-width:640px;margin:32px auto;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:26px;box-shadow:0 24px 60px rgba(7,11,23,.35);overflow:hidden}
-  .iv-sheet .card:not(.when){background:var(--qz)}
+  .iv:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(10,16,34,.28)}
   .iv *{box-sizing:border-box}
   .iv [hidden]{display:none!important}
-  .iv-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px 4px}
-  .iv-head a{display:inline-flex}
-  .iv-head img{height:46px;width:auto}
-  .iv-main{padding:8px 24px 8px}
+  .iv-sheet{position:relative;max-width:620px;margin:36px auto;background:var(--paper);border:3px solid var(--gold);border-radius:6px;box-shadow:0 30px 80px rgba(7,11,23,.45);padding:10px}
+  .iv-sheet:before{content:"";position:absolute;inset:10px;border:1px solid var(--gold);border-radius:2px;pointer-events:none}
+  .iv-lockup{position:relative;display:flex;flex-direction:column;align-items:center;padding:38px 24px 6px}
+  .iv-lockup .tg{width:150px;height:auto;display:block}
+  .iv-lockup .with{display:flex;align-items:center;gap:14px;margin:12px 0 10px}
+  .iv-lockup .with span{font-style:italic;font-size:44px;line-height:1;color:var(--navy)}
+  .iv-lockup .with i{display:block;width:54px;height:1.5px;background:var(--gold);position:relative}
+  .iv-lockup .with i:first-child:before,.iv-lockup .with i:last-child:after{content:"";position:absolute;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .iv-lockup .with i:first-child:before{left:-10px}
+  .iv-lockup .with i:last-child:after{right:-10px}
+  .iv-lockup .bl img{width:140px;height:auto;display:block}
+  .iv-main{position:relative;padding:18px 40px 8px;text-align:center}
   .iv .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-  .iv h1{font-size:46px;line-height:1.05;margin:8px 0 12px}
-  .iv h2{font-size:28px;line-height:1.1;margin:0 0 10px}
+  .iv .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:6px 0 6px}
+  .iv h1{font-size:48px;line-height:1.05;margin:0 0 8px;color:var(--navy)}
+  .iv .at{font-size:18px;font-weight:600;color:var(--ink);margin:0 0 2px}
+  .iv .addr{font-size:14.5px;color:var(--ink-l);text-decoration:underline;text-decoration-color:var(--gold-l);text-underline-offset:3px}
+  .iv .rule{display:flex;justify-content:center;margin:20px 0 18px}
+  .iv .rule i{display:block;width:72px;height:1.5px;background:var(--gold)}
+  .iv h2{font-size:28px;line-height:1.1;margin:0 0 10px;color:var(--navy)}
   .iv p{margin:0 0 12px}
-  .iv .lede{font-size:18px;color:var(--obs-l)}
-  .iv h1{color:var(--obs)}
-  .iv .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gl-d)}
-  .iv .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--obs);border-radius:99px;padding:5px 12px}
-  .iv .card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px;margin:16px 0}
-  .iv .when{background:var(--obs);color:#fff;border:0}
-  .iv .when-row{display:flex;gap:16px;padding:8px 0;font-size:16px;line-height:1.4}
-  .iv .when-row+.when-row{border-top:1px solid rgba(255,255,255,.12)}
-  .iv .when .k{flex:0 0 56px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:oklch(0.8 0.08 220);padding-top:3px}
-  .iv .when a{color:rgba(255,255,255,.8)}
-  .iv label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+  .iv .lede{font-size:16.5px;line-height:1.6;color:var(--ink-l);max-width:460px;margin:0 auto 14px}
+  .iv .spots{display:inline-block;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--gold-l);border-radius:99px;padding:7px 16px;margin:2px 0 4px}
+  .iv .card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:24px;margin:18px 0;text-align:left}
+  .iv label{display:block;font-size:13.5px;font-weight:600;margin-top:12px;color:var(--ink)}
   .iv .opt{font-weight:400;color:var(--mut)}
-  .iv input[type=text],.iv input[type=tel],.iv input[type=email]{display:block;width:100%;margin-top:6px;font:500 17px Inter,sans-serif;padding:13px 15px;border:1.5px solid var(--ln);border-radius:14px;background:#fff;color:var(--obs)}
-  .iv input:focus{outline:none;border-color:var(--gl-d);box-shadow:0 0 0 3px var(--gl-l)}
+  .iv input[type=text],.iv input[type=tel],.iv input[type=email]{display:block;width:100%;margin-top:6px;font:500 17px Inter,sans-serif;padding:13px 15px;border:1px solid var(--ln);border-radius:10px;background:#fffdf9;color:var(--ink)}
+  .iv input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,79,.18)}
   .iv .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
   .iv .hp{position:absolute;left:-9999px;width:1px;height:1px}
-  .iv .btn{display:block;width:100%;margin-top:18px;border:0;border-radius:99px;padding:16px 20px;font:600 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none;background:var(--gl-d);color:#fff}
+  .iv .btn{display:block;width:100%;margin-top:20px;border:0;border-radius:10px;padding:16px 20px;font:600 16px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;text-align:center;text-decoration:none;background:var(--navy);color:#fff}
+  .iv .btn:hover{background:#142a50}
   .iv .btn:disabled{opacity:.6}
-  .iv .btn.ghost{background:#fff;color:var(--obs);border:1.5px solid var(--ln)}
-  .iv .err{color:oklch(0.55 0.2 25);font-size:14px;margin:12px 0 0}
+  .iv .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--gold)}
+  .iv .err{color:#b3261e;font-size:14px;margin:12px 0 0}
   .iv .fine{font-size:12.5px;color:var(--mut);margin:12px 0 0;text-align:center}
-  .iv .notice{border-left:4px solid var(--gl-d)}
-  .iv .notice.ok{border-left-color:var(--ok)}
-  .iv-foot{padding:4px 24px 22px;font-size:13px;color:var(--mut)}
-  @media (max-width:480px){.iv-sheet{margin:12px;border-radius:22px}.iv-head{padding:14px 16px 2px}.iv-main{padding:6px 16px 6px}.iv-foot{padding:4px 16px 18px}.iv .card{padding:18px}.iv h1{font-size:38px}.iv .grid2{grid-template-columns:1fr}}
+  .iv .notice{text-align:center;border-top:3px solid var(--gold)}
+  .iv .notice.ok{border-top-color:var(--ok)}
+  .iv-foot{position:relative;padding:6px 24px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:center}
+  @media (max-width:520px){
+    .iv-sheet{margin:14px;padding:8px}.iv-sheet:before{inset:8px}
+    .iv-lockup{padding:30px 16px 4px}.iv-lockup .tg{width:124px}.iv-lockup .bl img{width:112px}.iv-lockup .with span{font-size:38px}
+    .iv-main{padding:14px 20px 6px}.iv h1{font-size:40px}.iv .card{padding:18px}.iv .grid2{grid-template-columns:1fr}
+  }
 </style>
 </Layout>
