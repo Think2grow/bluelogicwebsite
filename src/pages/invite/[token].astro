@@ -1,0 +1,236 @@
+---
+// Topgolf invites (Scott, 2026-12-08): Blue Logic's invite-only relationship
+// program. Every Friday at 3:00 pm at Topgolf Vineyard, 4 spots. Jared texts
+// that week's link (this page, /invite/<token>/) to about 20 people and the
+// first 4 to sign up get in.
+//
+// The week, the 4-spot cap and the texts to Scott and Jared all live in the
+// Blue Logic app (app.bluelogicwater.com/api/public/invite/<token>). The links
+// themselves are listed on the app's Owners > Topgolf invites tab. This page is
+// rendered on every request so "full" is always current, and is noindex: it is
+// only ever reached from a link someone was sent.
+import Layout from "../../layouts/Layout.astro";
+import logo from "../../assets/Blue Logic Logo FINAL-02.png";
+
+export const prerender = false;
+
+// INVITE_API overrides for local testing only.
+const API = import.meta.env.INVITE_API ?? "https://app.bluelogicwater.com/api/public/invite";
+const FULL_MESSAGE = "This week is full, watch for the link for next week! Jared will send it out";
+
+type Week = {
+  date: string;
+  label: string;
+  time: string;
+  venue: string;
+  address: string;
+  mapsUrl: string;
+  capacity: number;
+  taken: number;
+  full: boolean;
+  started: boolean;
+};
+
+const token = Astro.params.token ?? "";
+let week: Week | null = null;
+let state: "open" | "full" | "started" | "invalid" | "error" = "invalid";
+
+if (/^[A-Za-z0-9_-]{8,40}$/.test(token)) {
+  try {
+    const r = await fetch(`${API}/${token}`, { headers: { accept: "application/json" } });
+    if (r.ok) {
+      week = (await r.json()) as Week;
+      state = week.started ? "started" : week.full ? "full" : "open";
+    } else if (r.status !== 404) {
+      state = "error";
+    }
+  } catch {
+    state = "error";
+  }
+}
+
+Astro.response.headers.set("Cache-Control", "no-store");
+if (state === "invalid") Astro.response.status = 404;
+
+const left = week ? Math.max(0, week.capacity - week.taken) : 0;
+---
+<Layout
+  title="You're Invited | Blue Logic Fridays at Topgolf"
+  description="An invite-only Friday afternoon at Topgolf Vineyard, hosted by Blue Logic."
+  noindex
+  bare
+  og={{ title: "You're invited: Blue Logic Fridays at Topgolf", description: "Four spots, first come, first served." }}
+>
+<div class="iv">
+  <header class="iv-head">
+    <a href="/"><img src={logo.src} alt="Blue Logic" width="46" height="51" /></a>
+    <span class="pill">Invite only</span>
+  </header>
+
+  <main class="iv-main">
+    <span class="kicker">Blue Logic Fridays</span>
+    <h1 class="serif">You're invited to Topgolf.</h1>
+    <p class="lede">
+      Every Friday afternoon we host a small group at Topgolf Vineyard, a chance to spend time with the people we work
+      with and get to know them better. It's invite only, and the four spots go to the first four people who sign up.
+    </p>
+
+    {week && (
+      <div class="card when">
+        <div class="when-row"><span class="k">When</span><span><b>{week.label}</b> at {week.time}</span></div>
+        <div class="when-row"><span class="k">Where</span><span><b>{week.venue}</b><br /><a href={week.mapsUrl} target="_blank" rel="noopener">{week.address}</a></span></div>
+        {state === "open" && (
+          <div class="when-row"><span class="k">Spots</span><span><b data-left>{left} of {week.capacity}</b> still open</span></div>
+        )}
+      </div>
+    )}
+
+    {(state === "full" || state === "started") && (
+      <div class="card notice" data-full>
+        <h2 class="serif">{state === "full" ? "All four spots are taken." : "This one has wrapped up."}</h2>
+        <p>{state === "full" ? FULL_MESSAGE : "Watch for the link for next week! Jared will send it out"}</p>
+      </div>
+    )}
+
+    {state === "invalid" && (
+      <div class="card notice">
+        <h2 class="serif">This invitation link isn't valid.</h2>
+        <p>Check that you opened the whole link from your text. If it still doesn't work, reply to Jared and he'll send it again.</p>
+      </div>
+    )}
+
+    {state === "error" && (
+      <div class="card notice">
+        <h2 class="serif">We can't open this invitation right now.</h2>
+        <p>Please try again in a few minutes, or reply to Jared's text.</p>
+      </div>
+    )}
+
+    {state === "open" && week && (
+      <>
+        <form class="card" data-form novalidate>
+          <h2 class="serif">Claim your spot</h2>
+          <div class="grid2">
+            <label>First name<input type="text" name="firstName" autocomplete="given-name" required maxlength="60" /></label>
+            <label>Last name<input type="text" name="lastName" autocomplete="family-name" required maxlength="60" /></label>
+          </div>
+          <label>Mobile number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="(801) 555-1234" /></label>
+          <label>Company <span class="opt">(optional)</span><input type="text" name="company" autocomplete="organization" maxlength="100" /></label>
+          <label>Email <span class="opt">(optional)</span><input type="email" name="email" autocomplete="email" maxlength="120" /></label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="err" data-err hidden></p>
+          <button class="btn" type="submit" data-submit>Claim my spot</button>
+          <p class="fine">We'll only use your number to reach you about this Friday.</p>
+        </form>
+
+        <div class="card notice ok" data-done hidden>
+          <h2 class="serif" data-done-title>You're in!</h2>
+          <p data-done-body></p>
+          <a class="btn ghost" data-cal target="_blank" rel="noopener">Add to Google Calendar</a>
+        </div>
+
+        <div class="card notice" data-full-late hidden>
+          <h2 class="serif">All four spots are taken.</h2>
+          <p>{FULL_MESSAGE}</p>
+        </div>
+      </>
+    )}
+  </main>
+
+  <footer class="iv-foot">Blue Logic Water · Family-owned in Utah</footer>
+</div>
+
+{state === "open" && week && (
+  <script is:inline define:vars={{ API, token, week }}>
+    const form = document.querySelector("[data-form]");
+    const err = document.querySelector("[data-err]");
+    const btn = document.querySelector("[data-submit]");
+    const show = (el) => { form.hidden = true; el.hidden = false; el.scrollIntoView({ behavior: "smooth", block: "center" }); };
+
+    // Friday 3:00-5:00 pm Mountain as a Google Calendar link.
+    const d = week.date.replace(/-/g, "");
+    const cal = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("Topgolf with Blue Logic") +
+      "&dates=" + d + "T150000/" + d + "T170000&ctz=America/Denver" +
+      "&location=" + encodeURIComponent(week.venue + ", " + week.address);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const f = new FormData(form);
+      const body = Object.fromEntries(f.entries());
+      if (!String(body.firstName).trim() || !String(body.lastName).trim()) {
+        err.textContent = "Please add your first and last name."; err.hidden = false; return;
+      }
+      if (String(body.phone).replace(/\D/g, "").length < 10) {
+        err.textContent = "Please add a 10-digit mobile number."; err.hidden = false; return;
+      }
+      btn.disabled = true; btn.textContent = "Saving your spot...";
+      try {
+        const r = await fetch(API + "/" + token, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (j.status === "ok" || j.status === "duplicate") {
+          const done = document.querySelector("[data-done]");
+          document.querySelector("[data-done-title]").textContent = j.status === "ok" ? "You're in!" : "You already have a spot.";
+          document.querySelector("[data-done-body]").textContent =
+            "See you " + week.label + " at " + week.time + " at " + week.venue + ", " + week.address + ".";
+          document.querySelector("[data-cal]").href = cal;
+          const leftEl = document.querySelector("[data-left]");
+          if (leftEl && j.capacity) leftEl.textContent = Math.max(0, j.capacity - j.spot) + " of " + j.capacity;
+          show(done);
+          return;
+        }
+        if (j.status === "full" || j.status === "closed") { show(document.querySelector("[data-full-late]")); return; }
+        err.textContent = j.error || "Something went wrong. Please try again.";
+        err.hidden = false;
+      } catch {
+        err.textContent = "We couldn't reach the sign-up just now. Please try again.";
+        err.hidden = false;
+      }
+      btn.disabled = false; btn.textContent = "Claim my spot";
+    });
+  </script>
+)}
+
+<style is:global>
+  .iv{--obs:oklch(0.2 0.02 270);--obs-l:oklch(0.4 0.02 270);--mut:oklch(0.5 0.02 270);--gl:oklch(0.62 0.11 220);--gl-d:oklch(0.5 0.11 225);--gl-l:oklch(0.93 0.035 220);--qz:oklch(0.97 0.008 90);--ln:oklch(0.9 0.01 250);--ok:oklch(0.6 0.13 150);
+    background:var(--qz);color:var(--obs);min-height:100vh;font-family:Inter,system-ui,sans-serif}
+  .iv *{box-sizing:border-box}
+  .iv [hidden]{display:none!important}
+  .iv-head{display:flex;align-items:center;justify-content:space-between;max-width:600px;margin:0 auto;padding:14px 20px}
+  .iv-head img{height:46px;width:auto}
+  .iv-main{max-width:600px;margin:0 auto;padding:8px 20px 40px}
+  .iv .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .iv h1{font-size:46px;line-height:1.05;margin:8px 0 12px}
+  .iv h2{font-size:28px;line-height:1.1;margin:0 0 10px}
+  .iv p{margin:0 0 12px}
+  .iv .lede{font-size:18px;color:var(--obs-l)}
+  .iv .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gl-d)}
+  .iv .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--obs);border-radius:99px;padding:5px 12px}
+  .iv .card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px;margin:16px 0}
+  .iv .when{background:var(--obs);color:#fff;border:0}
+  .iv .when-row{display:flex;gap:16px;padding:8px 0;font-size:16px;line-height:1.4}
+  .iv .when-row+.when-row{border-top:1px solid rgba(255,255,255,.12)}
+  .iv .when .k{flex:0 0 56px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:oklch(0.8 0.08 220);padding-top:3px}
+  .iv .when a{color:rgba(255,255,255,.8)}
+  .iv label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+  .iv .opt{font-weight:400;color:var(--mut)}
+  .iv input[type=text],.iv input[type=tel],.iv input[type=email]{display:block;width:100%;margin-top:6px;font:500 17px Inter,sans-serif;padding:13px 15px;border:1.5px solid var(--ln);border-radius:14px;background:#fff;color:var(--obs)}
+  .iv input:focus{outline:none;border-color:var(--gl-d);box-shadow:0 0 0 3px var(--gl-l)}
+  .iv .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .iv .hp{position:absolute;left:-9999px;width:1px;height:1px}
+  .iv .btn{display:block;width:100%;margin-top:18px;border:0;border-radius:99px;padding:16px 20px;font:600 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none;background:var(--gl-d);color:#fff}
+  .iv .btn:disabled{opacity:.6}
+  .iv .btn.ghost{background:#fff;color:var(--obs);border:1.5px solid var(--ln)}
+  .iv .err{color:oklch(0.55 0.2 25);font-size:14px;margin:12px 0 0}
+  .iv .fine{font-size:12.5px;color:var(--mut);margin:12px 0 0;text-align:center}
+  .iv .notice{border-left:4px solid var(--gl-d)}
+  .iv .notice.ok{border-left-color:var(--ok)}
+  .iv-foot{max-width:600px;margin:0 auto;padding:10px 20px 40px;font-size:13px;color:var(--mut)}
+  @media (max-width:480px){.iv h1{font-size:40px}.iv .grid2{grid-template-columns:1fr}}
+</style>
+</Layout>
