@@ -40,7 +40,7 @@ Every Blue Logic price below is out the door: standard installation and tax are 
 |---|---|---|
 | Blue Logic Softener | $2,999 | Soft water that ends hard-water scale, spots, and dry skin |
 | Blue Logic Filtration | $5,999 | Whole-home softening and filtration in one tank, plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap, with a leak detector under the sink |
-| Blue Logic Purification System | $15,999 | Whole-home reverse osmosis: Blue Logic Filtration in front, reverse osmosis, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump, so every tap runs purified water at normal pressure |
+| Blue Logic Purification System | $18,999 | Whole-home reverse osmosis: Blue Logic Filtration in front, reverse osmosis, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump, so every tap runs purified water at normal pressure |
 
 **Add-ons:** Under-Sink RO $1,299 · UV Purification Add-On $799 · Grundfos SCALA2 Pressure Pump $1,699.
 
@@ -74,7 +74,7 @@ Whole-home filtration systems with integrated softening range from roughly $4,00
 
 This is where Utah's price variation is most extreme. The same general technology (RO membrane, storage tank, delivery pump) can be priced at dramatically different levels depending on the provider, their distribution model, and what's bundled into the package.
 
-**Blue Logic Purification System:** $15,999 out the door. Blue Logic Filtration in front, then reverse osmosis, then a 165-gallon food-grade storage tank, then a Grundfos SCALA2 constant-pressure pump. Because the Filtration unit protects the membrane, the RO runs at about 3 gallons purified for every 1 gallon sent to drain. No long-term service contract required.
+**Blue Logic Purification System:** $18,999 out the door. Blue Logic Filtration in front, then reverse osmosis, then a 165-gallon food-grade storage tank, then a Grundfos SCALA2 constant-pressure pump. Because the Filtration unit protects the membrane, the RO runs at about 3 gallons purified for every 1 gallon sent to drain. No long-term service contract required.
 
 **What you get:** Whole-home coverage at the molecular level. Purified water from every tap in the home: kitchen, bathrooms, showers, laundry, appliances. Addresses arsenic, PFAS, chromium-6, heavy metals, and dissolved inorganic contaminants alongside hardness, chlorine, and taste issues.
 
@@ -96,7 +96,7 @@ Sticker price is only part of the comparison. Total cost over 10 years includes:
 
 | Cost Category | Standalone Softener | Blue Logic Filtration | Blue Logic Purification (RO) |
 |---|---|---|---|
-| System + installation | $800 to $4,000 | $5,999 | $15,999 |
+| System + installation | $800 to $4,000 | $5,999 | $18,999 |
 | Salt | Ongoing | Ongoing | Ongoing |
 | Maintenance | Varies by provider | Annual filters and system check | Annual filters and system check; RO membranes on a bi-annual rule |
 | Appliance protection | Scale only | Scale, chlorine, sediment | Scale, chlorine, sediment, dissolved solids |

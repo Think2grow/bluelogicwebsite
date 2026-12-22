@@ -92,7 +92,7 @@ If the data says a softener is sufficient for your situation, that's what we'll 
 |---|---|---|---|---|
 | Softener only (Utah market) | $800 to $4,000 | Salt plus periodic service | Unchanged | $6,000 to $18,000 |
 | Blue Logic Filtration | $5,999 | Salt plus annual filters and system check | Purified at the kitchen tap (under-sink RO included) | Eliminated |
-| Blue Logic Purification System (whole-home RO) | $15,999 | Salt plus annual filters; RO membranes on a bi-annual rule | Purified at every tap | Eliminated |
+| Blue Logic Purification System (whole-home RO) | $18,999 | Salt plus annual filters; RO membranes on a bi-annual rule | Purified at every tap | Eliminated |
 
 *Blue Logic prices are out the door, with standard installation and tax included.*
 

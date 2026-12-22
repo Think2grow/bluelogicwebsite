@@ -56,10 +56,10 @@ A **whole-home reverse osmosis system** from Blue Logic (the Blue Logic Purifica
 | Bottled water ($100/mo) | $1,200 | $6,000 | $12,000 |
 | Bottled water ($150/mo) | $1,800 | $9,000 | $18,000 |
 | Blue Logic Filtration ($5,999) | $5,999 | $5,999 | $5,999 |
-| Blue Logic Purification System ($15,999) | $15,999 | $15,999 | $15,999 |
+| Blue Logic Purification System ($18,999) | $18,999 | $18,999 | $18,999 |
 
 
-System prices are out the door, with standard installation and tax included; salt and annual maintenance are ongoing costs on top. Against $100/month of bottled water, Blue Logic Filtration covers its price in about 5 years. Against $150/month, the Blue Logic Purification System covers its price in about 9 years. For families spending $150/month or more on bottled water, a whole-home system isn't just a water quality decision; it's a financial one with a clear payback period.
+System prices are out the door, with standard installation and tax included; salt and annual maintenance are ongoing costs on top. Against $100/month of bottled water, Blue Logic Filtration covers its price in about 5 years. Against $150/month, the Blue Logic Purification System covers its price in about 10 and a half years. For families spending $150/month or more on bottled water, a whole-home system isn't just a water quality decision; it's a financial one with a clear payback period.
 
 ## What to Do Next
 

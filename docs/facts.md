@@ -37,7 +37,7 @@ Prices are out the door: standard installation and tax included. Source: `PRICES
 | ---------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Blue Logic Softener**            | $2,999  | Soft water that ends hard-water scale, spots and dry skin. Treats calcium and magnesium; also handles dissolved iron. Softening only, not filtration.                       |
 | **Blue Logic Filtration**          | $5,999  | Whole-home softening and filtration in ONE self-cleaning tank, plus an under-sink reverse osmosis system with its own tap at the kitchen sink. The most common choice.     |
-| **Blue Logic Purification System** | $15,999 | Whole-home reverse osmosis: Blue Logic Filtration in front, a sediment pre-filter, RO, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump. |
+| **Blue Logic Purification System** | $18,999 | Whole-home reverse osmosis: Blue Logic Filtration in front, a sediment pre-filter, RO, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump. |
 
 | Add-on                           | Price  |
 | -------------------------------- | ------ |
