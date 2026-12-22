@@ -62,7 +62,7 @@ For most Blue Logic homeowners, ongoing maintenance is minimal:
 
 | Year | Blue Logic Softener | Blue Logic Filtration | Blue Logic Purification System |
 |---|---|---|---|
-| 0 | $2,999 installed | $5,999 installed | $15,999 installed |
+| 0 | $2,999 installed | $5,999 installed | $18,999 installed |
 | 1–5 | Salt + annual maintenance | Salt + annual maintenance (includes under-sink RO filters) | Salt + annual maintenance (includes RO filters) |
 | 5–10 | Possible resin replacement | Media check, possible refresh | Membrane replacement as needed |
 | 10–15 | Possible system replacement | Media refresh or new system | Tank/pump assessment |

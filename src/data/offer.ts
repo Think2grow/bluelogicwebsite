@@ -35,7 +35,7 @@ export const PRICES = {
   essential: 4499,
   filtration: 5999,
   filtrationLarge: 6499,
-  purification: 15999,
+  purification: 18999,
 } as const;
 
 export const ESSENTIAL_RO_ADD_ON = 650;
