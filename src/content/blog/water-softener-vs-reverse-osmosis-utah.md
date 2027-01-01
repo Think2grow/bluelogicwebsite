@@ -71,7 +71,7 @@ Rather than "softener vs. RO," the practical Utah decision looks like this:
 Addresses hardness only. Right if your only concern is scale and appliance protection and you're satisfied with your water's taste, odor, and safety.
 
 **Tier 2: Whole-home filtration with integrated softening**  
-Blue Logic Filtration softens and filters in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, and appliances and fixtures protected. Right for most Utah homeowners who want meaningful whole-home water quality improvement. An under-sink RO system for purified drinking water at the kitchen tap adds on for $1,299.
+Blue Logic Filtration softens and filters in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, and appliances and fixtures protected. Right for most Utah homeowners who want meaningful whole-home water quality improvement. An under-sink RO system for purified drinking water at the kitchen tap adds on for $1,299. Ask about current promotions: we often include it for free.
 
 **Tier 3: Whole-home reverse osmosis**  
 Blue Logic Filtration in front, then reverse osmosis, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump. Addresses arsenic, PFAS, chromium-6, and dissolved inorganic contaminants at every tap. Right for homeowners in communities with significant EWG-flagged contaminant concerns or those who want the most complete residential protection available.

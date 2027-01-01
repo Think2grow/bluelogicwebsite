@@ -55,7 +55,7 @@ export const SYSTEMS = [
     name: "Blue Logic Filtration",
     price: PRICES.filtration,
     summary:
-      "Whole-home softening and filtration in one tank, and ready for an under-sink reverse osmosis system at the kitchen tap ($1,299, installed).",
+      "Whole-home softening and filtration in one tank, and ready for an under-sink reverse osmosis system at the kitchen tap ($1,299, installed). Ask about current promotions: we often include it for free.",
   },
   {
     id: "purification",

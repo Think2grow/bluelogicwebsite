@@ -65,7 +65,7 @@ For most Utah County and Salt Lake County communities, where arsenic, chromium-6
 
 Whole-home filtration systems with integrated softening range from roughly $4,000 on the low end (basic systems from national big-box retailers, typically with DIY or minimal installation) to $10,000 to $12,000 for premium systems from established water treatment dealers.
 
-**Blue Logic Filtration:** $5,999 out the door. Whole-home softening and filtration in one self-cleaning tank, professionally installed. An under-sink reverse osmosis system for purified drinking water at the kitchen tap adds on for $1,299.
+**Blue Logic Filtration:** $5,999 out the door. Whole-home softening and filtration in one self-cleaning tank, professionally installed. An under-sink reverse osmosis system for purified drinking water at the kitchen tap adds on for $1,299. Ask about current promotions: we often include it for free.
 
 **What you get:** Soft water throughout the house. Chlorine and chloramine taste and odor gone at every tap. Sediment and rust filtered out. Appliances and fixtures protected, and softer skin and hair. Purified RO drinking water at the kitchen tap.  
 **What you don't get:** RO-purified water at every other tap in the home. Showers, bathroom sinks, and laundry get filtered, softened water, not reverse osmosis water.
