@@ -16,23 +16,23 @@ const siteUrl = "https://www.bluelogicwater.com";
 const faqs = [
   {
     question: "What does Blue Logic Filtration actually do?",
-    answer: "Blue Logic Filtration softens and filters all the water coming into your home in one tank. You get soft water that stops scale on fixtures and inside appliances, chlorine and chloramine taste and odor gone at every tap, and sediment and rust filtered out before they reach your plumbing. Every Filtration system also includes an under-sink reverse osmosis system for purified drinking water at the kitchen tap. Your free water test shows which concerns matter most for your home's water.",
+    answer: "Blue Logic Filtration softens and filters all the water coming into your home in one tank. You get soft water that stops scale on fixtures and inside appliances, chlorine and chloramine taste and odor gone at every tap, and sediment and rust filtered out before they reach your plumbing. An under-sink reverse osmosis system for purified drinking water at the kitchen tap adds on for $1,299. Your free water test shows which concerns matter most for your home's water.",
   },
   {
     question: "Does the Filtration system use filter cartridges?",
-    answer: "No. The whole-home treatment happens inside one self-cleaning tank that regenerates automatically based on how much water your home uses, so there are no whole-home cartridges to swap. The only filters are in the under-sink reverse osmosis system at the kitchen tap, and those are replaced at your annual maintenance visit.",
+    answer: "No. The whole-home treatment happens inside one self-cleaning tank that regenerates automatically based on how much water your home uses, so there are no whole-home cartridges to swap. If you add an under-sink reverse osmosis system at the kitchen tap, its filters are replaced at your annual maintenance visit.",
   },
   {
     question: "How is whole-home filtration different from a regular water softener?",
-    answer: "A water softener treats hardness: the calcium and magnesium that cause scale, spots and that chalky feel. It does not filter the water, so chlorine taste and odor and sediment stay. Blue Logic Filtration softens the water and filters it in the same tank, and it adds an under-sink reverse osmosis system at the kitchen tap.",
+    answer: "A water softener treats hardness: the calcium and magnesium that cause scale, spots and that chalky feel. It does not filter the water, so chlorine taste and odor and sediment stay. Blue Logic Filtration softens the water and filters it in the same tank. An under-sink reverse osmosis system can be added at the kitchen tap.",
   },
   {
     question: "How is whole-home filtration different from whole-home reverse osmosis?",
-    answer: "Filtration gives you soft, filtered water at every tap and purified reverse osmosis water at the kitchen tap. The Blue Logic Purification System starts with the same Filtration tank, then adds whole-home reverse osmosis, a 165-gallon food-grade storage tank and a Grundfos SCALA2 constant-pressure pump, so every tap in the home runs purified water. The Filtration in front is what lets the reverse osmosis run at about 3 gallons of purified water for every 1 sent to drain. Our systems are modular, so you can start with Filtration and add reverse osmosis later.",
+    answer: "Filtration gives you soft, filtered water at every tap. The Blue Logic Purification System starts with the same Filtration tank, then adds whole-home reverse osmosis, a 165-gallon food-grade storage tank and a Grundfos SCALA2 constant-pressure pump, so every tap in the home runs purified water. The Filtration in front is what lets the reverse osmosis run at about 3 gallons of purified water for every 1 sent to drain. Our systems are modular, so you can start with Filtration and add reverse osmosis later.",
   },
   {
     question: "What maintenance does the filtration system require?",
-    answer: "Day to day, you keep salt in the brine tank. Salt is easy to find at large local stores such as Costco and Walmart. Blue Logic handles annual maintenance, which includes new filters for the under-sink reverse osmosis system and a general system check.",
+    answer: "Day to day, you keep salt in the brine tank. Salt is easy to find at large local stores such as Costco and Walmart. Blue Logic handles annual maintenance, which includes a general system check and new filters for the under-sink reverse osmosis system if you have one.",
   },
   {
     question: "What is the warranty on the whole-home filtration system?",
@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     question: "Is an under-sink reverse osmosis system included with Filtration?",
-    answer: "Yes. Every Blue Logic Filtration system includes an under-sink reverse osmosis system with its own dedicated tap at the kitchen sink. It gives you purified drinking and cooking water at that tap, reducing contaminants such as lead, arsenic, fluoride, nitrates and PFAS, without upgrading to whole-home reverse osmosis.",
+    answer: "No, it adds on for $1,299, installed, with its own dedicated tap at the kitchen sink and a leak detector under the sink. Ask about current promotions: we often include it for free. It gives you purified drinking and cooking water at that tap, reducing contaminants such as lead, arsenic, fluoride, nitrates and PFAS, without upgrading to whole-home reverse osmosis.",
   },
 ];
 
@@ -52,7 +52,7 @@ const schemas = [
   getServiceSchema(
     `${siteUrl}/whole-home-water-filtration/`,
     "Whole-Home Water Filtration System Installation, Utah",
-    "Blue Logic Filtration softens and filters every tap in the home in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone, sediment and rust filtered out. Includes an under-sink reverse osmosis system at the kitchen tap. Serving the Wasatch Front.",
+    "Blue Logic Filtration softens and filters every tap in the home in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone, sediment and rust filtered out. An under-sink reverse osmosis system can be added at the kitchen tap. Serving the Wasatch Front.",
   ),
   getFAQSchema(faqs),
   getBreadcrumbSchema(siteUrl, [
@@ -65,14 +65,14 @@ const schemas = [
 
 <Layout
   title="Whole-Home Water Filtration Utah | Blue Logic Water"
-  description="Blue Logic Filtration: whole-home softening and filtration in one self-cleaning tank, plus an under-sink RO at the kitchen tap. Free water test on the Wasatch Front."
+  description="Blue Logic Filtration: whole-home softening and filtration in one self-cleaning tank. Under-sink RO available. Free water test on the Wasatch Front."
   schema={schemas}
 >
   <!-- Hero -->
   <section class="hero-gradient py-20 md:py-28 px-4 text-center">
     <div class="max-w-4xl mx-auto">
       <p class="text-sm font-semibold uppercase tracking-widest text-primary mb-4">
-        Wasatch Front · Under-Sink RO Included
+        Wasatch Front · Under-Sink RO Available
       </p>
       <h1 class="text-4xl md:text-5xl font-serif mb-6 text-foreground leading-tight">
         Whole-Home Water Filtration for Utah Homes
@@ -183,7 +183,7 @@ const schemas = [
           <div class="layer-number">4</div>
           <div>
             <h4 class="font-semibold text-foreground mb-1">Purified Water at the Kitchen Tap</h4>
-            <p class="text-sm text-muted-foreground">An under-sink reverse osmosis system with its own dedicated tap is included, for purified drinking and cooking water.</p>
+            <p class="text-sm text-muted-foreground">Add an under-sink reverse osmosis system with its own dedicated tap for purified drinking and cooking water.</p>
           </div>
         </div>
         <div class="layer-card">
@@ -220,11 +220,10 @@ const schemas = [
       </div>
       <div>
         <h2 class="text-3xl md:text-4xl font-serif mb-6 text-foreground">
-          Purified Drinking Water, Included
+          Add Purified Drinking Water
         </h2>
         <p class="text-lg text-muted-foreground leading-relaxed mb-4">
-          Every Blue Logic Filtration system comes with an under-sink reverse osmosis system
-          and its own dedicated tap at the kitchen sink. It needs no storage tank and plugs into
+          Add an under-sink reverse osmosis system to Blue Logic Filtration for $1,299, installed, with its own dedicated tap at the kitchen sink and a leak detector under the sink. Ask about current promotions: we often include it for free. It needs no storage tank and plugs into
           a standard outlet.
         </p>
         <p class="text-lg text-muted-foreground leading-relaxed">
@@ -256,7 +255,7 @@ const schemas = [
         </div>
         <div class="notice-card">
           <h3 class="font-semibold text-foreground mb-2">Better-tasting water everywhere</h3>
-          <p class="text-sm text-muted-foreground">Water tastes clean and fresh rather than chlorinated or chalky. At the kitchen tap, reverse osmosis gives you purified water for drinking, coffee, tea and cooking.</p>
+          <p class="text-sm text-muted-foreground">Water tastes clean and fresh rather than chlorinated or chalky. Add an under-sink RO at the kitchen tap for purified water for drinking, coffee, tea and cooking.</p>
         </div>
         <div class="notice-card">
           <h3 class="font-semibold text-foreground mb-2">Skin and hair feel different</h3>

@@ -47,7 +47,7 @@ A **whole-home reverse osmosis system** from Blue Logic (the Blue Logic Purifica
 - Ice maker: ice made from purified water
 - Every appliance: softened, filtered water that doesn't scale
 
-**Blue Logic Filtration** (one tier below full RO) includes an under-sink RO system, giving you purified drinking water at the kitchen tap specifically, while one tank softens and filters the water throughout the house: soft water, chlorine and chloramine taste and odor gone, and sediment and rust filtered out.
+**Blue Logic Filtration with an under-sink RO added** (one tier below full RO) gives you purified drinking water at the kitchen tap specifically, while one tank softens and filters the water throughout the house: soft water, chlorine and chloramine taste and odor gone, and sediment and rust filtered out.
 
 ## The Math
 
@@ -55,17 +55,17 @@ A **whole-home reverse osmosis system** from Blue Logic (the Blue Logic Purifica
 |---|---|---|---|
 | Bottled water ($100/mo) | $1,200 | $6,000 | $12,000 |
 | Bottled water ($150/mo) | $1,800 | $9,000 | $18,000 |
-| Blue Logic Filtration ($5,999) | $5,999 | $5,999 | $5,999 |
+| Blue Logic Filtration + under-sink RO ($7,298) | $7,298 | $7,298 | $7,298 |
 | Blue Logic Purification System ($18,999) | $18,999 | $18,999 | $18,999 |
 
 
-System prices are out the door, with standard installation and tax included; salt and annual maintenance are ongoing costs on top. Against $100/month of bottled water, Blue Logic Filtration covers its price in about 5 years. Against $150/month, the Blue Logic Purification System covers its price in about 10 and a half years. For families spending $150/month or more on bottled water, a whole-home system isn't just a water quality decision; it's a financial one with a clear payback period.
+System prices are out the door, with standard installation and tax included; salt and annual maintenance are ongoing costs on top. Against $100/month of bottled water, Blue Logic Filtration with an under-sink RO covers its price in about 6 years. Against $150/month, the Blue Logic Purification System covers its price in about 10 and a half years. For families spending $150/month or more on bottled water, a whole-home system isn't just a water quality decision; it's a financial one with a clear payback period.
 
 ## What to Do Next
 
 **Step 1:** [Schedule a free in-home water test](/free-water-test/#schedule). A Blue Logic specialist will test your water's TDS, hardness and chlorine at the kitchen sink, walk you through your city's EWG profile, and show you which system addresses what bottled water was covering, plus what bottled water wasn't.
 
-**Step 2:** Compare the systems. The [whole-home filtration system](/whole-home-water-filtration/), with its included under-sink RO, is the most common bottled-water replacement solution. The [whole-home RO system](/whole-home-reverse-osmosis-utah/) is for families who want the full picture: purified water from every tap in the house.
+**Step 2:** Compare the systems. The [whole-home filtration system](/whole-home-water-filtration/), with an under-sink RO added, is the most common bottled-water replacement solution. The [whole-home RO system](/whole-home-reverse-osmosis-utah/) is for families who want the full picture: purified water from every tap in the house.
 
 **Step 3:** Factor in the math. If you're spending $100/month on bottled water, that's $12,000 over 10 years that can instead be a one-time investment in your home.
 

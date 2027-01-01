@@ -71,7 +71,7 @@ Rather than "softener vs. RO," the practical Utah decision looks like this:
 Addresses hardness only. Right if your only concern is scale and appliance protection and you're satisfied with your water's taste, odor, and safety.
 
 **Tier 2: Whole-home filtration with integrated softening**  
-Blue Logic Filtration softens and filters in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, and appliances and fixtures protected. Right for most Utah homeowners who want meaningful whole-home water quality improvement. It includes an under-sink RO system for purified drinking water at the kitchen tap.
+Blue Logic Filtration softens and filters in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, and appliances and fixtures protected. Right for most Utah homeowners who want meaningful whole-home water quality improvement. An under-sink RO system for purified drinking water at the kitchen tap adds on for $1,299. Ask about current promotions: we often include it for free.
 
 **Tier 3: Whole-home reverse osmosis**  
 Blue Logic Filtration in front, then reverse osmosis, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump. Addresses arsenic, PFAS, chromium-6, and dissolved inorganic contaminants at every tap. Right for homeowners in communities with significant EWG-flagged contaminant concerns or those who want the most complete residential protection available.
@@ -84,14 +84,14 @@ Hard water data for your city tells you how severe the scale risk is. Your city'
 
 Blue Logic's [free in-home water test](/free-water-test/#schedule) does this on-site. A specialist comes to your home, tests TDS, hardness and chlorine at your kitchen sink, reviews your city's water profile based on EWG data, and gives you a transparent recommendation. No pressure. No obligation.
 
-If the data says a softener is sufficient for your situation, that's what we'll tell you. If the data shows concerns beyond hardness, we'll show you the specific numbers and explain which fits: Blue Logic Filtration for chlorine taste and odor, sediment and rust (with RO at the kitchen tap), or the Purification System for arsenic, chromium-6 or PFAS at every tap.
+If the data says a softener is sufficient for your situation, that's what we'll tell you. If the data shows concerns beyond hardness, we'll show you the specific numbers and explain which fits: Blue Logic Filtration for chlorine taste and odor, sediment and rust (an under-sink RO can be added at the kitchen tap), or the Purification System for arsenic, chromium-6 or PFAS at every tap.
 
 ## Total Cost Comparison
 
 | Option | System Cost | Salt / Maintenance | Drinking Water | 10-Year Bottled Water |
 |---|---|---|---|---|
 | Softener only (Utah market) | $800 to $4,000 | Salt plus periodic service | Unchanged | $6,000 to $18,000 |
-| Blue Logic Filtration | $5,999 | Salt plus annual filters and system check | Purified at the kitchen tap (under-sink RO included) | Eliminated |
+| Blue Logic Filtration | $5,999 | Salt plus annual filters and system check | Filtered at every tap (under-sink RO adds on for $1,299) | Eliminated |
 | Blue Logic Purification System (whole-home RO) | $18,999 | Salt plus annual filters; RO membranes on a bi-annual rule | Purified at every tap | Eliminated |
 
 *Blue Logic prices are out the door, with standard installation and tax included.*

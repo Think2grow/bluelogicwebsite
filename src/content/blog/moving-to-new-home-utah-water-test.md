@@ -69,7 +69,7 @@ Blue Logic's free water test sends a specialist to your new home, tests TDS, har
 
 The choice typically comes down to:
 
-- **Whole-home filtration:** right for most Utah homeowners. Blue Logic Filtration softens and filters the whole home in one tank (soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out) and [includes an under-sink RO](/whole-home-water-filtration/) for kitchen drinking water.
+- **Whole-home filtration:** right for most Utah homeowners. Blue Logic Filtration softens and filters the whole home in one tank (soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out) and [takes an under-sink RO add-on](/whole-home-water-filtration/) for kitchen drinking water.
 
 - **Whole-home reverse osmosis:** right for homeowners in communities with significant arsenic, chromium-6, or PFAS concerns who want molecular-level protection at every tap. Especially relevant for Lehi, Draper, West Jordan, Orem, and SLC buyers.
 
