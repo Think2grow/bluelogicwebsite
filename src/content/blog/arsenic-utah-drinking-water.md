@@ -92,7 +92,7 @@ Not all filtration approaches are effective for arsenic. Here's what works and w
 
 **Water softeners:** Standard ion-exchange water softeners do not remove arsenic. They exchange hardness minerals (calcium and magnesium) for sodium, but arsenic passes through unchanged.
 
-**Under-sink RO:** An under-sink reverse osmosis system at your kitchen faucet addresses arsenic in your drinking and cooking water specifically. Blue Logic Filtration includes an under-sink RO system at the kitchen tap, giving you arsenic-reduced drinking water without upgrading to full whole-home RO.
+**Under-sink RO:** An under-sink reverse osmosis system at your kitchen faucet addresses arsenic in your drinking and cooking water specifically. Blue Logic installs one on its own or alongside Blue Logic Filtration for $1,299, giving you arsenic-reduced drinking water without upgrading to full whole-home RO.
 
 **Whole-home RO:** The most complete residential approach. Every tap in your home (kitchen, bathrooms, laundry, showers) receives RO-purified water. For families in high-arsenic communities who want whole-home protection including bathing water, this is the most comprehensive option.
 
@@ -102,7 +102,7 @@ Arsenic in Utah water is a real issue. The EWG data is based on real utility tes
 
 At the same time: people have been drinking water from Lehi, Draper, and Salt Lake City utilities for decades without obvious mass health consequences. The risk from arsenic at these concentrations is probabilistic and long-term, not acute.
 
-What each Utah homeowner decides to do with that information is a personal choice. What Blue Logic offers is the clearest possible starting point: a [free in-home water test](/free-water-test/#schedule) where a specialist tests your water, explains what the EWG data shows for your specific city, and gives you a transparent recommendation, whether that's Blue Logic Filtration with its under-sink RO, the Blue Logic Purification System (whole-home RO), or just the information to make your own decision.
+What each Utah homeowner decides to do with that information is a personal choice. What Blue Logic offers is the clearest possible starting point: a [free in-home water test](/free-water-test/#schedule) where a specialist tests your water, explains what the EWG data shows for your specific city, and gives you a transparent recommendation, whether that's Blue Logic Filtration with an under-sink RO added, the Blue Logic Purification System (whole-home RO), or just the information to make your own decision.
 
 There's no pressure and no obligation. And now you know what the data shows.
 

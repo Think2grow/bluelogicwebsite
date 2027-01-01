@@ -19,7 +19,7 @@ Industry guidance puts a well-maintained traditional salt-based softener at abou
 **In Utah's context:** Hard water (15–25+ GPG) puts more demand on softener resin than average US conditions. Plan for the lower end of the range if you're on very hard water without pre-filtration.
 
 ### Whole-Home Filtration System
-Blue Logic Filtration softens and filters the whole home in one self-cleaning tank, with an under-sink RO system at the kitchen tap. The tank cleans itself automatically on a water meter, and annual maintenance checks the system and replaces consumables such as the under-sink RO filters. How long the media inside lasts depends mostly on your water and how much of it the household uses, which is why annual checks matter.
+Blue Logic Filtration softens and filters the whole home in one self-cleaning tank, and an under-sink RO system can be added at the kitchen tap. The tank cleans itself automatically on a water meter, and annual maintenance checks the system and replaces consumables such as the under-sink RO filters. How long the media inside lasts depends mostly on your water and how much of it the household uses, which is why annual checks matter.
 
 The vessel, valves, and plumbing connections typically outlast the media by years.
 
@@ -63,7 +63,7 @@ For most Blue Logic homeowners, ongoing maintenance is minimal:
 | Year | Blue Logic Softener | Blue Logic Filtration | Blue Logic Purification System |
 |---|---|---|---|
 | 0 | $2,999 installed | $5,999 installed | $18,999 installed |
-| 1–5 | Salt + annual maintenance | Salt + annual maintenance (includes under-sink RO filters) | Salt + annual maintenance (includes RO filters) |
+| 1–5 | Salt + annual maintenance | Salt + annual maintenance | Salt + annual maintenance (includes RO filters) |
 | 5–10 | Possible resin replacement | Media check, possible refresh | Membrane replacement as needed |
 | 10–15 | Possible system replacement | Media refresh or new system | Tank/pump assessment |
 

@@ -39,7 +39,7 @@ Every Blue Logic price below is out the door: standard installation and tax are 
 | System | Price | What it does |
 |---|---|---|
 | Blue Logic Softener | $2,999 | Soft water that ends hard-water scale, spots, and dry skin |
-| Blue Logic Filtration | $5,999 | Whole-home softening and filtration in one tank, plus an under-sink reverse osmosis system for purified drinking water at the kitchen tap, with a leak detector under the sink |
+| Blue Logic Filtration | $5,999 | Whole-home softening and filtration in one tank, and ready for an under-sink reverse osmosis system at the kitchen tap ($1,299, installed) |
 | Blue Logic Purification System | $18,999 | Whole-home reverse osmosis: Blue Logic Filtration in front, reverse osmosis, a 165-gallon food-grade storage tank, and a Grundfos SCALA2 constant-pressure pump, so every tap runs purified water at normal pressure |
 
 **Add-ons:** Under-Sink RO $1,299 · UV Purification Add-On $799 · Grundfos SCALA2 Pressure Pump $1,699.
@@ -65,7 +65,7 @@ For most Utah County and Salt Lake County communities, where arsenic, chromium-6
 
 Whole-home filtration systems with integrated softening range from roughly $4,000 on the low end (basic systems from national big-box retailers, typically with DIY or minimal installation) to $10,000 to $12,000 for premium systems from established water treatment dealers.
 
-**Blue Logic Filtration:** $5,999 out the door. Whole-home softening and filtration in one self-cleaning tank, professionally installed, and it includes an under-sink reverse osmosis system for purified drinking water at the kitchen tap.
+**Blue Logic Filtration:** $5,999 out the door. Whole-home softening and filtration in one self-cleaning tank, professionally installed. An under-sink reverse osmosis system for purified drinking water at the kitchen tap adds on for $1,299.
 
 **What you get:** Soft water throughout the house. Chlorine and chloramine taste and odor gone at every tap. Sediment and rust filtered out. Appliances and fixtures protected, and softer skin and hair. Purified RO drinking water at the kitchen tap.  
 **What you don't get:** RO-purified water at every other tap in the home. Showers, bathroom sinks, and laundry get filtered, softened water, not reverse osmosis water.
@@ -100,7 +100,7 @@ Sticker price is only part of the comparison. Total cost over 10 years includes:
 | Salt | Ongoing | Ongoing | Ongoing |
 | Maintenance | Varies by provider | Annual filters and system check | Annual filters and system check; RO membranes on a bi-annual rule |
 | Appliance protection | Scale only | Scale, chlorine, sediment | Scale, chlorine, sediment, dissolved solids |
-| Bottled water replacement | None | Partial (under-sink RO at the kitchen tap) | Full (every tap) |
+| Bottled water replacement | None | Partial, with an under-sink RO added at the kitchen tap | Full (every tap) |
 | 10-year bottled water cost | $5,000 to $15,000 | $0 to $3,000 | $0 |
 
 For families currently spending $80 to $150 a month on bottled water (a common scenario in cities like Lehi, Draper, and Orem, where EWG flags arsenic), a system that ends that expense can offset much of its cost over a 10-year period relative to the softener-plus-bottled-water baseline.

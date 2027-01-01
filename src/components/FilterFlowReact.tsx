@@ -50,7 +50,7 @@ const stages: FilterStage[] = [
     id: "bl-filtration",
     name: "Blue Logic Filtration",
     description:
-      "Whole-home softening and filtration in one self-cleaning tank, plus an under-sink reverse osmosis system at the kitchen tap. Chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, appliances and fixtures protected.",
+      "Whole-home softening and filtration in one self-cleaning tank. Chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, appliances and fixtures protected.",
     icon: "🏠",
     removal: "Soft, filtered water at every tap",
     level: "Filtered",

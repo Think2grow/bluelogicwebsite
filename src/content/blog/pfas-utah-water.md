@@ -81,7 +81,7 @@ Not all filtration approaches address PFAS. Here's the evidence:
 
 **Softeners and basic sediment filters: Largely ineffective.** A water softener removes calcium and magnesium, not PFAS. Standard sediment filters do not address PFAS. PFAS are dissolved molecular compounds, not particles.
 
-**Under-sink RO:** An under-sink reverse osmosis system at your kitchen tap is a cost-effective approach if your primary concern is PFAS in drinking and cooking water. Blue Logic Filtration [includes an under-sink RO system](/whole-home-water-filtration/) at the kitchen tap.
+**Under-sink RO:** An under-sink reverse osmosis system at your kitchen tap is a cost-effective approach if your primary concern is PFAS in drinking and cooking water. Blue Logic installs one for $1,299, on its own or [with Filtration](/whole-home-water-filtration/).
 
 **Whole-home RO:** For families who want whole-home PFAS reduction, including bathing water, Blue Logic's [whole-home reverse osmosis system](/whole-home-reverse-osmosis-utah/) is the most complete residential approach available.
 

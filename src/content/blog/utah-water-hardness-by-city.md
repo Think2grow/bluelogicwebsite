@@ -94,7 +94,7 @@ Which is why the right fix depends on what's actually in *your* water:
 
 - **Softener only:** solves scale; ignores arsenic, chromium-6, chlorine, PFAS.
 - **Whole-home filtration:** scale plus chlorine and chloramine taste and odor, sediment and
-  rust, with an under-sink RO at the kitchen tap.
+  rust. An under-sink RO at the kitchen tap adds on.
 - **Whole-home reverse osmosis:** the most complete option; the RO membrane is what
   actually reduces arsenic and PFAS that filtration alone can't fully reach.
 

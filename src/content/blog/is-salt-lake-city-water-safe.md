@@ -50,7 +50,7 @@ The question of whether these levels are "safe enough" is a personal risk tolera
 If you're comfortable with federal compliance levels, that's a reasonable position. SLC water is legally safe.
 
 **Option 2: Under-sink RO at the kitchen tap.**  
-An under-sink reverse osmosis system addresses arsenic, PFAS, and haloacetic acids at the kitchen faucet specifically, for drinking and cooking water. Blue Logic Filtration includes an under-sink RO system at the kitchen tap.
+An under-sink reverse osmosis system addresses arsenic, PFAS, and haloacetic acids at the kitchen faucet specifically, for drinking and cooking water. Blue Logic installs one for $1,299, on its own or with Filtration.
 
 **Option 3: Whole-home reverse osmosis.**  
 For families who want comprehensive coverage, including bathing water, a whole-home RO system such as the Blue Logic Purification System addresses arsenic, PFAS, and disinfection byproducts at every tap. It also handles SLC's hard water (~12 GPG) and chlorine taste and odor at the same time.

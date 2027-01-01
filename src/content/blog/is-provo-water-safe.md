@@ -47,9 +47,9 @@ Beyond contaminants, Provo water is hard to very hard, typically 9–15 GPG depe
 
 **Option 1: Nothing different.** Provo water is legally safe. If you're comfortable with federal compliance levels, that's a reasonable position.
 
-**Option 2: Under-sink RO at the kitchen tap.** An under-sink RO at the kitchen faucet addresses arsenic and HAAs for drinking and cooking water specifically. Blue Logic Filtration includes an under-sink RO system at the kitchen tap.
+**Option 2: Under-sink RO at the kitchen tap.** An under-sink RO at the kitchen faucet addresses arsenic and HAAs for drinking and cooking water specifically. Blue Logic installs one for $1,299, on its own or with Filtration.
 
-**Option 3: Whole-home filtration.** Blue Logic Filtration softens and filters the whole home in one tank: soft water, chlorine and chloramine taste and odor gone at every tap, and sediment and rust filtered out. For arsenic in drinking water, the included under-sink RO at the kitchen tap is the targeted answer.
+**Option 3: Whole-home filtration.** Blue Logic Filtration softens and filters the whole home in one tank: soft water, chlorine and chloramine taste and odor gone at every tap, and sediment and rust filtered out. For arsenic in drinking water, an added under-sink RO at the kitchen tap is the targeted answer.
 
 **Option 4: Whole-home reverse osmosis.** The most complete option: the Blue Logic Purification System addresses arsenic, HAAs, and the other contaminants above at every tap in the home, including bathing water.
 

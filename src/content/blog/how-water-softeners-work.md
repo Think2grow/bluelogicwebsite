@@ -45,7 +45,7 @@ This is where most homeowners are surprised.
 
 One consideration many homeowners aren't aware of: water softening adds sodium to the water in exchange for calcium and magnesium. For most people this is negligible: the sodium added by softening a typical Utah water supply is modest compared to dietary sodium intake.
 
-However, for people on medically restricted sodium diets, this addition may be a consideration worth discussing with a physician. For drinking and cooking water, an under-sink reverse osmosis system at the kitchen tap removes most of the added sodium; Blue Logic Filtration includes one.
+However, for people on medically restricted sodium diets, this addition may be a consideration worth discussing with a physician. For drinking and cooking water, an under-sink reverse osmosis system at the kitchen tap removes most of the added sodium. Blue Logic installs one for $1,299.
 
 ## Utah's Water: Why a Softener Often Isn't Enough
 
@@ -59,7 +59,7 @@ But Utah's water also has a broader set of concerns that a softener doesn't reac
 - **Chromium-6** in Orem and West Jordan
 - **Chlorine and chloramines** from municipal treatment throughout the region
 
-A softener addresses one dimension of this picture: hardness. Blue Logic Filtration softens and filters the whole home in one tank, so along with soft water you get chlorine and chloramine taste and odor removed at every tap and sediment and rust filtered out, plus an under-sink RO system at the kitchen tap. For communities with arsenic and PFAS concerns, the Blue Logic Purification System adds whole-home reverse osmosis.
+A softener addresses one dimension of this picture: hardness. Blue Logic Filtration softens and filters the whole home in one tank, so along with soft water you get chlorine and chloramine taste and odor removed at every tap and sediment and rust filtered out, with an under-sink RO system available at the kitchen tap. For communities with arsenic and PFAS concerns, the Blue Logic Purification System adds whole-home reverse osmosis.
 
 ## When a Softener Alone Makes Sense
 

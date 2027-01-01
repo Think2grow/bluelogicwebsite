@@ -98,7 +98,7 @@ There are three approaches, each with different scope:
 
 **Water softener only:** A traditional salt-based softener removes hardness minerals through ion exchange, effective for scale prevention. It doesn't improve the taste or smell of your water, and it doesn't address chlorine, arsenic, PFAS, or other contaminants present in many Utah water supplies.
 
-**Whole-home filtration:** Blue Logic Filtration softens and filters in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, and appliances and fixtures protected. It also includes an under-sink reverse osmosis system for purified drinking water at the kitchen tap. This is the most common recommendation for Utah homeowners who want meaningful improvement across the board.
+**Whole-home filtration:** Blue Logic Filtration softens and filters in one self-cleaning tank: soft water, chlorine and chloramine taste and odor gone at every tap, sediment and rust filtered out, and appliances and fixtures protected. An under-sink reverse osmosis system can be added for purified drinking water at the kitchen tap. This is the most common recommendation for Utah homeowners who want meaningful improvement across the board.
 
 **Whole-home reverse osmosis:** The most complete option. Blue Logic Filtration in front, then a reverse osmosis membrane that works at the molecular level on dissolved contaminants like arsenic, nitrates, and PFAS, so every tap in the home runs purified water. Recommended for communities with elevated EWG contaminant flags: Lehi (arsenic 484x EWG guideline), Draper (arsenic 450x), Sandy (HAA5 306x), Orem (chromium-6 36x), and others.
 

@@ -14,7 +14,7 @@ const siteUrl = "https://www.bluelogicwater.com";
 const faqs = [
   {
     question: "Can a water softener replace a whole-home filtration system?",
-    answer: "No. A water softener addresses only hardness minerals (calcium and magnesium) through ion exchange. It does not reduce chlorine, chloramines, sediment, or other contaminants. Blue Logic Filtration softens and filters in the same tank, and includes an under-sink reverse osmosis system for purified drinking water at the kitchen tap. For Utah homeowners concerned about both scale and water quality, a whole-home filtration or purification system is the more complete solution.",
+    answer: "No. A water softener addresses only hardness minerals (calcium and magnesium) through ion exchange. It does not reduce chlorine, chloramines, sediment, or other contaminants. Blue Logic Filtration softens and filters in the same tank, and an under-sink reverse osmosis system can be added for purified drinking water at the kitchen tap. For Utah homeowners concerned about both scale and water quality, a whole-home filtration or purification system is the more complete solution.",
   },
   {
     question: "Which system is right for a new construction home in Lehi or Saratoga Springs?",
@@ -26,11 +26,11 @@ const faqs = [
   },
   {
     question: "What is the difference in cost between a softener, filtration system, and RO system?",
-    answer: "Blue Logic solutions start at about $1,300 and go up from there, customized to your home, with standard installation and tax included. The Blue Logic Softener is $2,999, Blue Logic Filtration (including an under-sink reverse osmosis system) is $5,999, and the Blue Logic Purification System is $18,999. The value comparison changes when you account for what's actually left in your water after each option. Your free water test includes a transparent, no-obligation quote.",
+    answer: "Blue Logic solutions start at about $1,300 and go up from there, customized to your home, with standard installation and tax included. The Blue Logic Softener is $2,999, Blue Logic Filtration is $5,999 (an under-sink reverse osmosis system adds $1,299), and the Blue Logic Purification System is $18,999. The value comparison changes when you account for what's actually left in your water after each option. Your free water test includes a transparent, no-obligation quote.",
   },
   {
     question: "Which option removes the most contaminants?",
-    answer: "Whole-home reverse osmosis (the Blue Logic Purification System) addresses the broadest range of contaminants, including heavy metals, PFAS, arsenic, pharmaceuticals, and dissolved solids, at every tap. Whole-home filtration softens the water and removes chlorine, chloramine, sediment and rust at every tap, with reverse osmosis at the kitchen tap only. A standalone softener addresses only hardness.",
+    answer: "Whole-home reverse osmosis (the Blue Logic Purification System) addresses the broadest range of contaminants, including heavy metals, PFAS, arsenic, pharmaceuticals, and dissolved solids, at every tap. Whole-home filtration softens the water and removes chlorine, chloramine, sediment and rust at every tap, and an under-sink RO can be added at the kitchen tap. A standalone softener addresses only hardness.",
   },
 ];
 
@@ -75,7 +75,7 @@ const schemas = [
         </div>
         <div class="bg-background rounded-xl p-5 border border-primary text-center">
           <div class="font-bold text-primary mb-2">Whole-Home Filtration</div>
-          <div class="text-muted-foreground">Stops scale and removes chlorine and chloramine taste and odor, sediment and rust at every tap, plus purified RO water at the kitchen tap.</div>
+          <div class="text-muted-foreground">Stops scale and removes chlorine and chloramine taste and odor, sediment and rust at every tap.</div>
         </div>
         <div class="bg-background rounded-xl p-5 border border-border text-center">
           <div class="font-bold text-foreground mb-2">Whole-Home RO</div>
@@ -201,7 +201,7 @@ const schemas = [
             <tr class="border-b border-border">
               <td class="py-3 px-4 text-foreground font-medium">Purified drinking water at the kitchen tap</td>
               <td class="py-3 px-4 text-center text-error">✗</td>
-              <td class="py-3 px-4 text-center text-success font-bold">✓ (under-sink RO included)</td>
+              <td class="py-3 px-4 text-center text-success font-bold">With an under-sink RO ($1,299)</td>
               <td class="py-3 px-4 text-center text-success font-bold">✓</td>
             </tr>
             <tr class="border-b border-border bg-card">
@@ -214,7 +214,7 @@ const schemas = [
         </table>
       </div>
       <p class="text-xs text-muted-foreground mt-4 italic text-center">
-        Want filtration for less? Blue Logic Essential Filtration ({usd(PRICES.essential)}) softens and takes out chlorine taste and odor at every tap, without the under-sink RO (add it for {usd(ESSENTIAL_RO_ADD_ON)}). Results depend on your specific water profile, confirmed at your free water test. PFAS, arsenic, and heavy metal reduction comes from reverse osmosis: at the kitchen tap with Filtration, at every tap with the Purification System. {PRICE_NOTE}
+        Want filtration for less? Blue Logic Essential Filtration ({usd(PRICES.essential)}) softens and takes out chlorine taste and odor at every tap, without the under-sink RO (add it for {usd(ESSENTIAL_RO_ADD_ON)}). Results depend on your specific water profile, confirmed at your free water test. PFAS, arsenic, and heavy metal reduction comes from reverse osmosis: at the kitchen tap with an under-sink RO, at every tap with the Purification System. {PRICE_NOTE}
       </p>
     </div>
   </section>
@@ -260,12 +260,12 @@ const schemas = [
             <p class="text-muted-foreground mb-3">
               Families often want better water in the bath as well as in the glass. Blue Logic
               Filtration softens the water and removes chlorine and chloramine at every tap,
-              including the shower and bath, with purified reverse osmosis water at the kitchen sink.
+              including the shower and bath, with purified reverse osmosis water at the kitchen sink when you add an under-sink RO.
               If EWG data for your city shows elevated contaminants, the Purification System brings
               reverse osmosis to every tap.
             </p>
             <p class="font-semibold text-primary">
-              Recommended: Blue Logic Filtration (under-sink RO included), or the Blue Logic Purification System
+              Recommended: Blue Logic Filtration with an under-sink RO added, or the Blue Logic Purification System
             </p>
           </div>
         </div>
